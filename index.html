@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>loopy. Ask it. Try it. Prove it.</title>
+<meta name="description" content="Ask loopy any question and get a short lesson you can pause and change. Assignments turn what you learn into proof a recruiter can open. For students, universities and employers in every country.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://www.loopy.school/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.loopy.school/">
+<meta property="og:title" content="loopy. Ask it. Try it. Prove it.">
+<meta property="og:description" content="Ask any question and get a lesson you can change. Then turn what you learn into proof a recruiter can open.">
+<meta property="og:image" content="https://www.loopy.school/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#loop">How it works</a>
+      <a href="#students">Students</a>
+      <a href="#colleges">Universities</a>
+      <a href="#recruiters">Recruiters</a>
+    </nav>
+    <a class="btn btn-lime nav-cta" href="#pilot">Get in touch</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1><span>Ask it.</span> <span>Try it.</span> <span>Prove it.</span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lead">Ask loopy any question and get a short lesson you can pause and change. Assignments then turn what you learn into proof a recruiter can open.</p>
+        <div class="row">
+          <a class="btn btn-lime" href="#pilot">Bring loopy to your campus</a>
+          <a class="btn btn-line" href="#recruiters">Hiring? See the proof</a>
+        </div>
+        <p class="note">For students, universities and the employers who hire from them, in any country and any subject.</p>
+      </div>
+
+      <div class="ask" id="ask" aria-label="Three sample loopy lessons">
+        <div class="ask-bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <p id="askQ" aria-live="polite"></p>
+        </div>
+        <div class="ask-pick">
+          <span id="pickLabel">Sample questions</span>
+          <div role="tablist" aria-labelledby="pickLabel">
+            <button role="tab" id="pick-money" aria-controls="scene-money" aria-selected="true" data-scene="money">Money</button>
+            <button role="tab" id="pick-circuit" aria-controls="scene-circuit" aria-selected="false" tabindex="-1" data-scene="circuit">Circuits</button>
+            <button role="tab" id="pick-code" aria-controls="scene-code" aria-selected="false" tabindex="-1" data-scene="code">Code</button>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-money" role="tabpanel" aria-labelledby="pick-money">
+          <div class="chart-box">
+            <div class="chart" id="chart" aria-hidden="true"></div>
+            <p class="legend"><span><i class="sw sw-white"></i>Your money plus simple interest</span><span><i class="sw sw-lime"></i>Interest earned on interest</span></p>
+          </div>
+          <div class="controls">
+            <label for="rate">Interest rate <output id="rateOut">8%</output></label>
+            <input type="range" id="rate" min="2" max="15" step="1" value="8">
+            <label for="years">Years invested <output id="yearsOut">20</output></label>
+            <input type="range" id="years" min="5" max="30" step="1" value="20">
+            <p class="readout" id="moneyRead" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-circuit" role="tabpanel" aria-labelledby="pick-circuit" hidden>
+          <div class="chart-box">
+            <svg viewBox="0 0 420 230" class="circuit" aria-hidden="true">
+              <path id="wire" d="M90 44H330a20 20 0 0 1 20 20V166a20 20 0 0 1-20 20H90a20 20 0 0 1-20-20V64a20 20 0 0 1 20-20Z" fill="none" stroke="#fff" stroke-width="3"/>
+              <rect x="56" y="96" width="28" height="38" fill="#131312"/>
+              <path d="M52 104h36M60 126h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+              <rect x="336" y="84" width="28" height="62" fill="#131312"/>
+              <path d="M350 84l-9 8 18 9-18 9 18 9-18 9 9 9" fill="none" stroke="#d9ff00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <text x="100" y="121">battery</text>
+              <text x="328" y="121" text-anchor="end">resistor</text>
+              <g id="charges"></g>
+            </svg>
+          </div>
+          <div class="controls">
+            <label for="volts">Voltage <output id="voltsOut">6 V</output></label>
+            <input type="range" id="volts" min="1" max="12" step="1" value="6">
+            <label for="ohms">Resistance <output id="ohmsOut">3 Ω</output></label>
+            <input type="range" id="ohms" min="1" max="12" step="1" value="3">
+            <p class="readout" id="circuitRead" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="scene scene-code" id="scene-code" role="tabpanel" aria-labelledby="pick-code" hidden>
+          <div class="editor">
+            <div class="gutter" id="gutter" aria-hidden="true">1</div>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Lesson code. You can edit it." readonly></textarea>
+          </div>
+          <div class="out" aria-live="polite">
+            <p class="out-label">Output</p>
+            <pre id="out" class="idle">Waiting for the first run.</pre>
+            <div class="loop-says" id="loopSays" hidden>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 19 12 5l8 9zM28 14l8-9 2 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="28" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="26" r="2" fill="currentColor"/><circle cx="29.5" cy="26" r="2" fill="currentColor"/><path d="M21.5 32q2.5 2 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <p id="loopText"></p>
+            </div>
+            <div class="code-actions">
+              <button class="btn btn-lime btn-sm" id="run" disabled>Run</button>
+              <button class="btn btn-line btn-sm" id="reset" disabled>Reset</button>
+              <button class="chip" id="breakBtn" data-line="people = 0" disabled>Try people = 0</button>
+              <button class="chip chip-fix" id="fixBtn" disabled>Add a check</button>
+            </div>
+          </div>
+        </div>
+
+        <ol class="ask-steps" id="askSteps" aria-label="The explanation, step by step"></ol>
+        <p class="ask-foot">Three sample lessons, prepared for this page. In loopy you ask your own question.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="claim">
+  <div class="wrap">
+    <p class="claim-text">269 million students are in higher education worldwide.<sup>*</sup> Most were taught to watch. We teach them to ask, to try, and to prove it.</p>
+    <p class="claim-src">* Enrolment in 2024. UNESCO, Higher Education Global Trends Report, <a href="https://thepienews.com/global-he-enrolment-reaches-269-million-as-student-mobility-triples/">as reported by The PIE News</a>.</p>
+  </div>
+</section>
+
+<section class="loop" id="loop">
+  <div class="wrap">
+    <h2>One loop, from your first question to a shortlist</h2>
+    <div class="ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1200 420" id="ribbon">
+        <defs>
+          <linearGradient id="liquid" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#7B3DFF"/><stop offset=".36" stop-color="#FF3D9A"/><stop offset=".68" stop-color="#FF8A1F"/><stop offset="1" stop-color="#D9FF00"/>
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+        </defs>
+        <path d="M600 210C720 90 1040 60 1040 210S720 330 600 210 160 60 160 210 480 330 600 210Z" fill="none" stroke="url(#liquid)" stroke-width="44" filter="url(#glow)" opacity=".55"/>
+        <path id="track" d="M600 210C720 90 1040 60 1040 210S720 330 600 210 160 60 160 210 480 330 600 210Z" fill="none" stroke="url(#liquid)" stroke-width="40" stroke-linecap="round"/>
+        <path d="M600 210C720 90 1040 60 1040 210S720 330 600 210 160 60 160 210 480 330 600 210Z" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <g id="stations"></g>
+        <circle id="token" r="11" fill="#fff" stroke="#000" stroke-width="3" cx="600" cy="210"/>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><h3>Ask</h3><p>Type a question in your own words, in any subject. loopy answers with a short lesson made for that question.</p></li>
+      <li><h3>Try</h3><p>Pause at any moment and change what is on screen: the numbers, the diagram or the code.</p></li>
+      <li><h3>Build</h3><p>Assignments that keep growing. The requirements change, so your work has to adapt.</p></li>
+      <li><h3>Prove</h3><p>A new problem, graded on our servers, with AI help switched off.</p></li>
+      <li><h3>Share</h3><p>Your results become a Skill Profile. You decide who sees it, and for how long.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="asks" id="subjects">
+  <div class="wrap">
+    <h2>Any subject. Your question.</h2>
+    <p class="lead">A lesson starts from what you want to know, not from where a course happens to begin.</p>
+    <ul class="q-cloud">
+      <li><button data-scene="money">Why does money grow faster the longer I leave it invested?</button></li>
+      <li>Why does an arch bridge stay up?</li>
+      <li><button data-scene="circuit">What happens to the current if I double the resistance?</button></li>
+      <li>What does a p-value actually tell me?</li>
+      <li>How does a hash map find things so fast?</li>
+      <li><button data-scene="code">How do I split a bill equally in Python?</button></li>
+      <li>Why do prices rise when supply falls?</li>
+      <li>How does a transformer step voltage down?</li>
+      <li>What is the difference between stress and strain?</li>
+      <li>How do I read a balance sheet?</li>
+      <li>Why does normalising a database matter?</li>
+    </ul>
+    <p class="note">The three questions in lime play at the top of this page.</p>
+  </div>
+</section>
+
+<section class="feature" id="students">
+  <div class="wrap feature-grid">
+    <div class="feature-copy">
+      <p class="who-tag">For students</p>
+      <h2>Learn by changing things, then prove it once.</h2>
+      <ul>
+        <li>Ask in your own words and get a lesson made for your question.</li>
+        <li>Lessons are drawn in your browser, not streamed as video, so they stay light on mobile data.</li>
+        <li>Loop, our cat, gives hints in small steps and never hands over the answer.</li>
+        <li>A weekly goal you can miss a day of. There are no streaks to lose.</li>
+      </ul>
+    </div>
+    <div class="mock" aria-label="Illustration of a student's learning path">
+      <ul class="path">
+        <li class="done"><span class="dot">✓</span><div><b>First run</b><small>Completed</small></div></li>
+        <li class="done"><span class="dot">✓</span><div><b>Expense total</b><small>Completed</small></div></li>
+        <li class="now"><span class="dot">3</span><div><b>Equal split</b><small>In progress, 6 minutes left</small></div><span class="tag tag-lime">Resume</span></li>
+        <li class="lock"><span class="dot">4</span><div><b>Track who paid</b><small>Opens after the Equal split assignment</small></div></li>
+        <li class="proof"><span class="dot"></span><div><b>Proof task: Fuel cost splitter</b><small>Counts only if you choose to share it</small></div></li>
+      </ul>
+      <p class="mock-note">Illustration with sample data, from a Python path.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="colleges">
+  <div class="wrap feature-grid">
+    <div class="feature-copy">
+      <p class="who-tag">For universities and colleges</p>
+      <h2>See how ready your batch is, every week.</h2>
+      <ul>
+        <li>One view from enrolled to proof-ready, by course and by skill.</li>
+        <li>Early warnings for students who are stuck, with a nudge one click away.</li>
+        <li>Shortlists for each employer, built only from students who chose to share.</li>
+        <li>Aggregate evidence you can place in an accreditation file.</li>
+      </ul>
+      <a class="btn btn-lime" href="#pilot">Bring loopy to your campus</a>
+    </div>
+    <div class="mock" aria-label="Illustration of a college dashboard">
+      <div class="bars">
+        <div><span>Enrolled</span><i style="--w:100%"></i><b>412</b></div>
+        <div><span>Active this week</span><i style="--w:70%"></i><b>287</b></div>
+        <div><span>Reached assignment 3</span><i style="--w:62%"></i><b>254</b></div>
+        <div><span>Proof-ready</span><i style="--w:23%"></i><b>96</b></div>
+        <div class="hi"><span>Shared a profile</span><i style="--w:15%"></i><b>61</b></div>
+      </div>
+      <div class="alert"><span>23 students have been stuck on assignment 3 for a week.</span><span class="tag">Send a nudge</span></div>
+      <p class="mock-note">Illustration with sample data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feature recruit" id="recruiters">
+  <div class="wrap">
+    <p class="who-tag">For recruiters</p>
+    <h2>Hire on proof, not on a college name.</h2>
+    <div class="feature-grid">
+      <div class="feature-copy">
+        <p class="lead">Every loopy profile opens down to the work: the task, how it was graded, and a replay of what the student did.</p>
+        <dl class="points">
+          <div><dt>Shortlist by skill</dt><dd>Filter candidates by skill labels backed by graded assignments, from universities you could never visit.</dd></div>
+          <div><dt>Open the evidence</dt><dd>See the rubric, how the task was supervised, and the student's work replayed step by step.</dd></div>
+          <div><dt>Know how sure we are</dt><dd>Each label says how much evidence stands behind it. One good afternoon is not the same as four graded tasks.</dd></div>
+          <div><dt>Shared with consent</dt><dd>A student shares a profile with your company, for a limited time. You never receive data they did not choose to send.</dd></div>
+        </dl>
+        <a class="btn btn-lime" href="mailto:chetan@loopy.school?subject=loopy%20for%20campus%20hiring">Talk to us about a pilot</a>
+      </div>
+      <div class="mock" aria-label="Illustration of a candidate profile">
+        <div class="cand">
+          <div class="cand-head"><span class="avatar">AS</span><div><b>Ananya S.</b><small>Engineering, class of 2027</small></div><span class="tag conf">Evidence: 3 graded tasks</span></div>
+          <dl>
+            <div><dt>Problem solving</dt><dd class="tag tag-lime">Demonstrated independently</dd></div>
+            <div><dt>Circuit analysis</dt><dd class="tag">Applied in an assignment</dd></div>
+            <div><dt>Explaining her work</dt><dd class="tag tag-lime">Demonstrated independently</dd></div>
+          </dl>
+          <div class="evidence"><div><b>Fuel cost splitter</b><small>Programming. Graded on the server, taken in a supervised campus session.</small></div><span class="tag">Replay the work</span></div>
+          <div class="evidence"><div><b>Divider network check</b><small>Circuits. Graded on the server, with a written explanation.</small></div><span class="tag">Replay the work</span></div>
+          <p class="expiry">Shared with your company until 7 March 2027. The student can withdraw it at any time.</p>
+        </div>
+        <p class="mock-note">Illustration with a fictional student.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="wrap">
+    <h2>Rules we hold ourselves to</h2>
+    <ul class="rule-list">
+      <li><h3>Only proof counts as proof.</h3><p>A result reaches your profile only when it was graded on our servers. Practice never does.</p></li>
+      <li><h3>AI explains. It does not decide.</h3><p>AI helps answer your questions and gives hints. It never decides what your work is worth.</p></li>
+      <li><h3>Asking for help costs nothing.</h3><p>Hints never lower a score, and nobody else sees how many you used.</p></li>
+      <li><h3>Your profile is yours.</h3><p>You share it one employer at a time, you see the date access ends, and you can take it back.</p></li>
+      <li><h3>No loans. No guarantees.</h3><p>We do not sell income-share deals, and we do not promise jobs or salaries.</p></li>
+      <li><h3>No leaderboards.</h3><p>You are learning to build, not racing your classmates.</p></li>
+      <li><h3>A person reviews every flag.</h3><p>Our cheating checks can be wrong, so a flag starts a review. It is never an automatic penalty.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pilot" id="pilot">
+  <div class="wrap">
+    <h2>Bring loopy to your campus, or to your next hire.</h2>
+    <p class="lead">We are opening our first pilots with universities, colleges and employers, wherever they are. Write to us and we will set up a call.</p>
+    <div class="row">
+      <a class="btn btn-black" href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">I am from a university</a>
+      <a class="btn btn-black" href="mailto:chetan@loopy.school?subject=loopy%20for%20campus%20hiring">I am hiring</a>
+      <span class="mail">chetan@loopy.school</span>
+    </div>
+    <p class="pilot-alt">A student? Write to the same address and tell us what you want to learn.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
+      <p>Prove what matters.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#loop">How it works</a>
+      <a href="#students">Students</a>
+      <a href="#colleges">Universities</a>
+      <a href="#recruiters">Recruiters</a>
+      <a href="#rules">Our rules</a>
+      <a href="mailto:chetan@loopy.school">Contact</a>
+    </nav>
+    <p class="small">© 2026 loopy</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
