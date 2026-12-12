@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=early-access-2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -290,13 +290,20 @@
 <section class="early-access" id="early-access" aria-labelledby="early-access-title">
   <div class="wrap early-access-grid">
     <div>
-      <p class="who-tag">Early access</p>
-      <h2 id="early-access-title">Join the free student pilot.</h2>
-      <p class="lead">Try loopy and help us understand how students learn, what they save, and where they get stuck.</p>
+      <p class="early-access-eyebrow">EARLY ACCESS / 001</p>
+      <h2 id="early-access-title">The future of learning. <span>Be part of it.</span></h2>
     </div>
-    <div>
-      <iframe class="waitlist-form" title="Loopy student pilot waitlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://docs.google.com/forms/d/e/1FAIpQLSd0-AIQwo44q11Cmb6ksGTesQw3s08pu5bOhYLFZvQTMj4o5w/viewform?embedded=true"></iframe>
-      <p class="note waitlist-link"><a href="https://docs.google.com/forms/d/e/1FAIpQLSd0-AIQwo44q11Cmb6ksGTesQw3s08pu5bOhYLFZvQTMj4o5w/viewform">Open the signup form directly</a></p>
+    <div class="early-access-signup">
+      <p class="lead">Get early access to loopy. Experiment with real engineering problems, build your technical intuition and help shape what learning looks like in the age of AI.</p>
+      <form id="early-access-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzinLIsHduhZDIZDnai3VLmf2qdiGReicjgaKDWGKFNTstQYSkHQhhE3fCU2Zi6Z2ZU/exec" novalidate>
+        <div class="early-access-controls">
+          <input id="early-access-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="Your email address" aria-label="Your email address" aria-describedby="early-access-note early-access-status" required>
+          <button class="btn btn-lime" type="submit" disabled>Join the waitlist</button>
+        </div>
+        <p class="note" id="early-access-note">Free early access. No credit card required.</p>
+        <p id="early-access-status" class="early-access-status" role="status" tabindex="-1"></p>
+        <noscript><p class="note">Enable JavaScript to join the waitlist.</p></noscript>
+      </form>
     </div>
   </div>
 </section>
@@ -335,5 +342,6 @@
 </footer>
 
 <script src="main.js" defer></script>
+<script src="waitlist.js" defer></script>
 </body>
 </html>
