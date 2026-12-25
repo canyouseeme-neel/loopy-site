@@ -18,8 +18,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/loop.png" type="image/png">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=frontier-5-cinematic-footer">
+  <link rel="stylesheet" href="styles.css?v=frontier-5-optical-glass-nav">
   <script defer src="main.js?v=frontier-5-blackbook-portfolio"></script>
+  <script defer src="navigation.js?v=frontier-5-optical-glass-nav"></script>
   <script defer src="motion.js?v=frontier-5-method-lens"></script>
   <script defer src="waitlist.js?v=frontier-5-release"></script>
   <script defer src="closing.js?v=frontier-5-cinematic-footer"></script>
@@ -27,20 +28,25 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap nav-inner">
-      <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#vision">Vision</a>
-        <a href="#experience">Experience</a>
-      </nav>
-      <a class="btn btn-line nav-cta" href="#early-access">Early access <span aria-hidden="true">↓</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
-      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
-        <a href="#vision">Vision</a>
-        <a href="#experience">Experience</a>
-      </nav>
+    <div class="nav-surface">
+      <div class="wrap nav-inner">
+        <a class="nav-wordmark" href="#top" aria-label="loopy home">
+          <img class="nav-logo-white" src="assets/loopy-nav-white.webp" width="480" height="209" alt="">
+          <img class="nav-logo-black" src="assets/loopy-nav-black.webp" width="480" height="209" alt="">
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#vision">Vision</a>
+          <a href="#experience">Experience</a>
+        </nav>
+        <a class="btn btn-line nav-cta" href="#early-access">Early access <span aria-hidden="true">↓</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+        <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+          <a href="#vision">Vision</a>
+          <a href="#experience">Experience</a>
+        </nav>
+      </div>
     </div>
   </header>
 
