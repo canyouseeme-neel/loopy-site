@@ -84,17 +84,178 @@ h2 + .lead { margin-top: 23px; }
 .text-button { min-height: 44px; border: 0; padding: 5px 0; background: transparent; color: inherit; text-decoration: underline; text-decoration-color: var(--titanium); text-underline-offset: 4px; }
 .text-button:hover, .text-link:hover { text-decoration-thickness: 2px; }
 
-.site-header { position: sticky; z-index: 4; inset-block-start: 0; background: var(--obsidian); border-bottom: 1px solid var(--dark-line); }
-.nav-inner { display: flex; align-items: center; gap: 30px; min-height: calc(var(--header) - 1px); position: relative; }
 .wordmark { padding: 7px 3px 7px 0; color: var(--white); font-size: 29px; font-weight: 650; letter-spacing: -.085em; line-height: 1; text-decoration: none; }
 .wordmark span { color: var(--lime); }
-.nav { display: flex; gap: 30px; margin-inline-start: auto; }
-.nav a, .mobile-nav a { color: var(--silver); font-size: 15px; text-decoration: none; padding: 10px 0; }
-.nav a:hover, .mobile-nav a:hover { color: var(--white); }
-.nav-cta { min-height: 44px; padding-inline: 14px; }
-.menu-toggle { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid #666; border-radius: 7px; background: transparent; color: var(--white); }
-.mobile-nav { position: absolute; top: 100%; left: 0; right: 0; padding: 8px 16px; background: var(--graphite); border: 1px solid var(--dark-line); }
-.mobile-nav a { display: block; min-height: 44px; }
+/* Keep the header's flow height fixed for the existing sticky scenes and anchors. */
+.site-header {
+  --nav-progress: 0;
+  --nav-rise: 22px;
+  --nav-float-height: 72px;
+  --nav-cta-growth: 7px;
+  --nav-float-width: min(82%, 1240px);
+  --nav-radius: calc(40px * var(--nav-progress));
+  --nav-padding: calc(var(--gutter) * (1 - var(--nav-progress)) + 26px * var(--nav-progress));
+  --nav-foreground: #f4f2ec;
+  --nav-tint: 44 44 43;
+  --nav-opacity: .25;
+  --nav-contrast-tint: 23 23 22;
+  --nav-saturation: .10;
+  --nav-rim: .08;
+  --nav-menu: #232322;
+  --nav-hover: #ffffff12;
+  --nav-cta-ink: #10110b;
+  --nav-cta-tint: 217 255 0;
+  --nav-cta-hover: #e3ff42;
+  position: sticky;
+  z-index: 4;
+  inset-block-start: 0;
+  height: var(--header);
+  pointer-events: none;
+  color: var(--nav-foreground);
+}
+
+.site-header[data-nav-light] {
+  --nav-foreground: #191814;
+  --nav-tint: 248 247 244;
+  --nav-opacity: .34;
+  --nav-contrast-tint: 248 247 244;
+  --nav-saturation: .06;
+  --nav-rim: .14;
+  --nav-menu: #f6f2e9;
+  --nav-hover: #241b1310;
+  --nav-cta-ink: #fffdf7;
+  --nav-cta-tint: 19 19 18;
+  --nav-cta-hover: #302e28;
+}
+
+/* Mixed surfaces and the closing film can put bright detail under dark glass. */
+.site-header[data-nav-contrast] {
+  --nav-tint: var(--nav-contrast-tint);
+  --nav-opacity: .62;
+}
+
+.nav-surface {
+  position: relative;
+  inset-block-start: calc(var(--nav-rise) * var(--nav-progress));
+  width: calc(100% * (1 - var(--nav-progress)) + var(--nav-float-width) * var(--nav-progress));
+  height: calc(var(--header) * (1 - var(--nav-progress)) + var(--nav-float-height) * var(--nav-progress));
+  margin-inline: auto;
+}
+.nav-surface::before, .nav-surface::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--nav-radius);
+  content: "";
+}
+.nav-surface::before {
+  background: var(--obsidian);
+  border-bottom: 1px solid var(--dark-line);
+  opacity: calc(1 - var(--nav-progress));
+}
+.nav-surface::after {
+  background: rgb(var(--nav-tint) / calc(.96 * var(--nav-progress)));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / calc(var(--nav-rim) * var(--nav-progress))),
+    inset 0 -1px 2px rgb(255 255 255 / calc(.04 * var(--nav-progress)));
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-surface::after {
+    background: rgb(var(--nav-tint) / calc(var(--nav-opacity) * var(--nav-progress)));
+    -webkit-backdrop-filter: blur(calc(34px * var(--nav-progress))) saturate(calc(1 + var(--nav-saturation) * var(--nav-progress)));
+    backdrop-filter: blur(calc(34px * var(--nav-progress))) saturate(calc(1 + var(--nav-saturation) * var(--nav-progress)));
+  }
+}
+
+.nav-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(30px - 5px * var(--nav-progress));
+  height: calc(100% - 1px + 1px * var(--nav-progress));
+  width: min(calc(100% - 2 * var(--nav-padding)), calc(1280px + 100vw * var(--nav-progress)));
+}
+.site-header :is(a, button) { pointer-events: auto; }
+.site-header :is(a, button):focus-visible { outline-color: var(--nav-foreground); outline-offset: 2px; }
+
+.nav-wordmark { position: relative; display: grid; place-items: center; flex: none; width: 70px; min-height: 44px; }
+.nav-wordmark img { width: 100%; height: auto; grid-area: 1 / 1; }
+.nav-logo-black, .site-header[data-nav-light] .nav-logo-white { opacity: 0; }
+.site-header[data-nav-light] .nav-logo-black { opacity: 1; }
+
+.nav { display: flex; gap: calc(30px - 4px * var(--nav-progress)); margin-inline-start: auto; }
+.nav a, .mobile-nav a {
+  color: var(--nav-foreground);
+  font-size: 15px;
+  font-weight: 480;
+  text-decoration: none;
+  padding: 10px 3px;
+  border-radius: 8px;
+}
+.nav a:hover, .mobile-nav a:hover { background: var(--nav-hover); }
+.site-header .nav-cta {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  min-height: calc(44px + var(--nav-cta-growth) * var(--nav-progress));
+  padding-inline: calc(14px - 1px * var(--nav-progress));
+  gap: calc(12px - 5px * var(--nav-progress));
+  border-color: transparent;
+  border-radius: calc(7px + 15px * var(--nav-progress));
+  background: transparent;
+  color: var(--nav-foreground);
+  font-size: calc(15px - 1px * var(--nav-progress));
+  font-weight: 570;
+  white-space: nowrap;
+}
+.site-header .nav-cta::before {
+  position: absolute;
+  z-index: -1;
+  inset: calc(1px * var(--nav-progress)) 0;
+  border: 1px solid rgb(255 255 255 / calc(.38 * (1 - var(--nav-progress))));
+  border-radius: inherit;
+  content: "";
+}
+.site-header[data-nav-glass] .nav-cta { color: var(--nav-cta-ink); }
+.site-header[data-nav-glass] .nav-cta::before { background: rgb(var(--nav-cta-tint)); }
+.site-header[data-nav-glass] .nav-cta:hover::before { background: var(--nav-cta-hover); }
+.site-header:not([data-nav-glass]) .nav-cta:hover::before { background: var(--nav-hover); }
+
+.menu-toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(128 123 111 / .44);
+  border-radius: calc(7px + 24px * var(--nav-progress));
+  background: transparent;
+  color: var(--nav-foreground);
+}
+.menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: var(--nav-hover); }
+.mobile-nav {
+  position: absolute;
+  top: calc(100% + 8px * var(--nav-progress));
+  inset-inline: 0;
+  display: grid;
+  padding: 7px;
+  border: 1px solid rgb(128 123 111 / .28);
+  border-radius: calc(7px + 11px * var(--nav-progress));
+  background: var(--nav-menu);
+  box-shadow: 0 4px 16px #0002;
+  pointer-events: auto;
+}
+.mobile-nav a { display: block; min-height: 44px; padding-inline: 12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-paused]) .nav-surface::after,
+  html:not([data-motion-paused]) .nav-cta::before,
+  html:not([data-motion-paused]) .site-header :is(a, button, .mobile-nav) {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  html:not([data-motion-paused]) .nav-wordmark img { transition: opacity 150ms ease; }
+}
 
 /* The dark overlap gives the orbit room to fade without extending the scroll runway. */
 .hero {
@@ -1102,12 +1263,20 @@ input[type="range"] { display: block; width: 100%; min-height: 44px; accent-colo
 
 @media (max-width: 600px) {
   :root { --header: 64px; }
+  .site-header {
+    --nav-rise: 14px;
+    --nav-float-height: 60px;
+    --nav-cta-growth: 6px;
+    --nav-float-width: 93%;
+    --nav-padding: calc(var(--gutter) * (1 - var(--nav-progress)) + 10px * var(--nav-progress));
+  }
   .nav-inner { gap: 8px; }
+  .nav-wordmark { width: 65px; }
   .nav { gap: 8px; }
   .nav a { font-size: 12px; }
   .nav-ready .nav { display: none; }
   .nav-ready .nav-cta { margin-left: auto; }
-  .nav-cta { padding-inline: 9px; font-size: 13px; gap: 5px; }
+  .site-header .nav-cta { padding-inline: 10px; font-size: 13px; gap: 5px; }
   .hero { padding-top: 57px; }
   .hero h1 { font-size: clamp(38px, 11.55vw, 63px); }
   .hero .lead { margin-block: 19px; }
