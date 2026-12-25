@@ -1,347 +1,823 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>loopy. Ask it. Try it. Prove it.</title>
-<meta name="description" content="Ask loopy any question and get a short lesson you can pause and change. Assignments turn what you learn into proof a recruiter can open. For students, universities and employers in every country.">
-<meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://www.loopy.school/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.loopy.school/">
-<meta property="og:title" content="loopy. Ask it. Try it. Prove it.">
-<meta property="og:description" content="Ask any question and get a lesson you can change. Then turn what you learn into proof a recruiter can open.">
-<meta property="og:image" content="https://www.loopy.school/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=early-access-2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>loopy. — The next frontier is human.</title>
+  <meta name="description" content="loopy is building a new way to develop human capability in the age of AI through interactive learning, experimentation and practical problem-solving.">
+  <link rel="canonical" href="https://www.loopy.school/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.loopy.school/">
+  <meta property="og:title" content="loopy. — The next frontier is human.">
+  <meta property="og:description" content="Develop human capability in the age of AI through interactive learning, experimentation and practical problem-solving.">
+  <meta property="og:image" content="https://www.loopy.school/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="loopy. The next frontier is human.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/loop.png" type="image/png">
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=frontier-5-cinematic-footer">
+  <script defer src="main.js?v=frontier-5-blackbook-portfolio"></script>
+  <script defer src="motion.js?v=frontier-5-method-lens"></script>
+  <script defer src="waitlist.js?v=frontier-5-release"></script>
+  <script defer src="closing.js?v=frontier-5-cinematic-footer"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
-    <nav aria-label="Main">
-      <a href="#loop">How it works</a>
-      <a href="#students">Students</a>
-      <a href="#colleges">Universities</a>
-      <a href="#recruiters">Recruiters</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="btn btn-line nav-cta" href="#early-access">Early access</a>
-      <a class="btn btn-lime nav-cta" href="#pilot">Get in touch</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#vision">Vision</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <a class="btn btn-line nav-cta" href="#early-access">Early access <span aria-hidden="true">↓</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="#vision">Vision</a>
+        <a href="#experience">Experience</a>
+      </nav>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-
-<section class="hero" id="top">
-  <div class="wrap">
-    <h1><span>Ask it.</span> <span>Try it.</span> <span>Prove it.</span></h1>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="lead">Ask loopy any question and get a short lesson you can pause and change. Assignments then turn what you learn into proof a recruiter can open.</p>
-        <div class="row">
-          <a class="btn btn-lime" href="#pilot">Bring loopy to your campus</a>
-          <a class="btn btn-line" href="#recruiters">Hiring? See the proof</a>
+  <div class="site-shell">
+    <div class="closing-backdrop" aria-hidden="true">
+      <div class="closing-media">
+        <div class="closing-film">
+          <video class="closing-video" autoplay muted loop playsinline preload="none" tabindex="-1" data-src="assets/loopy-closing.mp4" data-webm="assets/loopy-closing.webm"></video>
         </div>
-        <p class="note">For students, universities and the employers who hire from them, in any country and any subject.</p>
       </div>
-
-      <div class="ask" id="ask" aria-label="Three sample loopy lessons">
-        <div class="ask-bar">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16.5 16.5 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <p id="askQ" aria-live="polite"></p>
-        </div>
-        <div class="ask-pick">
-          <span id="pickLabel">Sample questions</span>
-          <div role="tablist" aria-labelledby="pickLabel">
-            <button role="tab" id="pick-money" aria-controls="scene-money" aria-selected="true" data-scene="money">Money</button>
-            <button role="tab" id="pick-circuit" aria-controls="scene-circuit" aria-selected="false" tabindex="-1" data-scene="circuit">Circuits</button>
-            <button role="tab" id="pick-code" aria-controls="scene-code" aria-selected="false" tabindex="-1" data-scene="code">Code</button>
-          </div>
-        </div>
-
-        <div class="scene" id="scene-money" role="tabpanel" aria-labelledby="pick-money">
-          <div class="chart-box">
-            <div class="chart" id="chart" aria-hidden="true"></div>
-            <p class="legend"><span><i class="sw sw-white"></i>Your money plus simple interest</span><span><i class="sw sw-lime"></i>Interest earned on interest</span></p>
-          </div>
-          <div class="controls">
-            <label for="rate">Interest rate <output id="rateOut">8%</output></label>
-            <input type="range" id="rate" min="2" max="15" step="1" value="8">
-            <label for="years">Years invested <output id="yearsOut">20</output></label>
-            <input type="range" id="years" min="5" max="30" step="1" value="20">
-            <p class="readout" id="moneyRead" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <div class="scene" id="scene-circuit" role="tabpanel" aria-labelledby="pick-circuit" hidden>
-          <div class="chart-box">
-            <svg viewBox="0 0 420 230" class="circuit" aria-hidden="true">
-              <path id="wire" d="M90 44H330a20 20 0 0 1 20 20V166a20 20 0 0 1-20 20H90a20 20 0 0 1-20-20V64a20 20 0 0 1 20-20Z" fill="none" stroke="#fff" stroke-width="3"/>
-              <rect x="56" y="96" width="28" height="38" fill="#131312"/>
-              <path d="M52 104h36M60 126h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-              <rect x="336" y="84" width="28" height="62" fill="#131312"/>
-              <path d="M350 84l-9 8 18 9-18 9 18 9-18 9 9 9" fill="none" stroke="#d9ff00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-              <text x="100" y="121">battery</text>
-              <text x="328" y="121" text-anchor="end">resistor</text>
-              <g id="charges"></g>
+    </div>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <h1 id="hero-title">The next frontier<br>is human.</h1>
+        <p class="lead">AI is changing what machines can do. We're changing what humans are capable of.</p>
+        <a class="btn btn-lime" href="#experience">Experience loopy <span aria-hidden="true">↓</span></a>
+        <div class="orbital" role="img" aria-label="Overlapping orbits representing human potential">
+          <div class="orbit-canvas" aria-hidden="true">
+            <div class="orbit-field">
+              <svg class="orbit-trajectories" viewBox="0 0 800 358" fill="none">
+                <g class="orbit-path" style="--period:5.600s;--phase:-0.616s;--swing:20.68deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="379.9" cy="174.0" rx="49.0" ry="25.0" transform="rotate(-63.0 379.9 174.0)" stroke="#b8b9bc" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:5.696s;--phase:-1.301s;--swing:22.60deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="381.2" cy="179.6" rx="59.1" ry="29.3" transform="rotate(-55.3 381.2 179.6)" stroke="#a7a9ac" opacity="0.27"/></g>
+                </g>
+                <g class="orbit-path" style="--period:5.846s;--phase:-1.975s;--swing:20.62deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="381.6" cy="185.0" rx="68.8" ry="33.5" transform="rotate(-47.6 381.6 185.0)" stroke="#c2c6c4" opacity="0.29"/></g>
+                </g>
+                <g class="orbit-path" style="--period:6.027s;--phase:-2.610s;--swing:17.91deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="381.0" cy="190.0" rx="77.8" ry="37.2" transform="rotate(-40.1 381.0 190.0)" class="orbit-accent" stroke="#d9ff00"/></g>
+                </g>
+                <g class="orbit-path" style="--period:6.232s;--phase:-3.208s;--swing:18.87deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="379.4" cy="194.2" rx="85.8" ry="40.4" transform="rotate(-32.7 379.4 194.2)" stroke="#a7a9ac" opacity="0.26"/></g>
+                </g>
+                <g class="orbit-path" style="--period:6.456s;--phase:-3.806s;--swing:21.25deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="377.0" cy="197.5" rx="92.6" ry="43.0" transform="rotate(-25.4 377.0 197.5)" stroke="#c2c6c4" opacity="0.24"/></g>
+                </g>
+                <g class="orbit-path" style="--period:6.697s;--phase:-4.463s;--swing:20.36deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="373.6" cy="199.8" rx="98.2" ry="44.8" transform="rotate(-18.4 373.6 199.8)" stroke="#b8b9bc" opacity="0.22"/></g>
+                </g>
+                <g class="orbit-path" style="--period:6.953s;--phase:-5.243s;--swing:17.41deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="369.6" cy="201.0" rx="102.8" ry="46.0" transform="rotate(-11.7 369.6 201.0)" stroke="#a7a9ac" opacity="0.21"/></g>
+                </g>
+                <g class="orbit-path" style="--period:7.222s;--phase:-6.185s;--swing:17.27deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="364.9" cy="201.0" rx="106.4" ry="46.5" transform="rotate(-5.2 364.9 201.0)" class="orbit-accent" stroke="#d9ff00"/></g>
+                </g>
+                <g class="orbit-path" style="--period:7.504s;--phase:-7.288s;--swing:19.66deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="359.7" cy="199.9" rx="109.5" ry="46.6" transform="rotate(1.0 359.7 199.9)" stroke="#b8b9bc" opacity="0.26"/></g>
+                </g>
+                <g class="orbit-path" style="--period:7.797s;--phase:-0.709s;--swing:19.84deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="354.1" cy="197.7" rx="112.5" ry="46.3" transform="rotate(6.9 354.1 197.7)" stroke="#a7a9ac" opacity="0.30"/></g>
+                </g>
+                <g class="orbit-path" style="--period:8.101s;--phase:-1.669s;--swing:17.11deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="348.4" cy="194.6" rx="115.6" ry="45.9" transform="rotate(12.5 348.4 194.6)" stroke="#c2c6c4" opacity="0.32"/></g>
+                </g>
+                <g class="orbit-path" style="--period:8.415s;--phase:-2.600s;--swing:15.95deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="342.7" cy="190.7" rx="119.2" ry="45.7" transform="rotate(17.8 342.7 190.7)" stroke="#b8b9bc" opacity="0.33"/></g>
+                </g>
+                <g class="orbit-path" style="--period:8.739s;--phase:-3.471s;--swing:17.94deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="337.2" cy="186.2" rx="123.8" ry="45.7" transform="rotate(22.8 337.2 186.2)" stroke="#a7a9ac" opacity="0.32"/></g>
+                </g>
+                <g class="orbit-path" style="--period:9.072s;--phase:-4.304s;--swing:19.03deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="332.1" cy="181.2" rx="129.4" ry="46.2" transform="rotate(27.6 332.1 181.2)" stroke="#c2c6c4" opacity="0.29"/></g>
+                </g>
+                <g class="orbit-path" style="--period:9.413s;--phase:-5.168s;--swing:16.86deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="327.6" cy="176.2" rx="136.2" ry="47.2" transform="rotate(32.2 327.6 176.2)" stroke="#b8b9bc" opacity="0.27"/></g>
+                </g>
+                <g class="orbit-path" style="--period:9.763s;--phase:-6.153s;--swing:14.94deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="323.7" cy="171.2" rx="144.2" ry="49.0" transform="rotate(36.6 323.7 171.2)" stroke="#a7a9ac" opacity="0.26"/></g>
+                </g>
+                <g class="orbit-path" style="--period:10.121s;--phase:-7.337s;--swing:16.23deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="320.8" cy="166.5" rx="153.2" ry="51.5" transform="rotate(40.8 320.8 166.5)" class="orbit-accent" stroke="#d9ff00"/></g>
+                </g>
+                <g class="orbit-path" style="--period:10.487s;--phase:-8.744s;--swing:17.90deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="318.9" cy="162.3" rx="162.9" ry="54.6" transform="rotate(44.9 318.9 162.3)" stroke="#b8b9bc" opacity="0.29"/></g>
+                </g>
+                <g class="orbit-path" style="--period:10.859s;--phase:-10.339s;--swing:16.55deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="318.1" cy="158.8" rx="173.0" ry="58.3" transform="rotate(49.0 318.1 158.8)" stroke="#a7a9ac" opacity="0.32"/></g>
+                </g>
+                <g class="orbit-path" style="--period:11.239s;--phase:-0.795s;--swing:14.22deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="318.6" cy="156.1" rx="183.1" ry="62.4" transform="rotate(53.1 318.6 156.1)" stroke="#c2c6c4" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:11.626s;--phase:-2.100s;--swing:14.63deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="320.4" cy="154.3" rx="192.8" ry="66.7" transform="rotate(57.2 320.4 154.3)" stroke="#b8b9bc" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:12.020s;--phase:-3.323s;--swing:16.53deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="323.4" cy="153.4" rx="201.8" ry="71.1" transform="rotate(61.4 323.4 153.4)" stroke="#a7a9ac" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:12.420s;--phase:-4.454s;--swing:16.07deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="327.9" cy="153.5" rx="209.8" ry="75.3" transform="rotate(65.8 327.9 153.5)" stroke="#c2c6c4" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:12.826s;--phase:-5.559s;--swing:13.71deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="333.6" cy="154.5" rx="216.6" ry="79.1" transform="rotate(70.4 333.6 154.5)" stroke="#b8b9bc" opacity="0.32"/></g>
+                </g>
+                <g class="orbit-path" style="--period:13.239s;--phase:-6.753s;--swing:13.24deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="340.6" cy="156.3" rx="222.2" ry="82.3" transform="rotate(75.2 340.6 156.3)" stroke="#a7a9ac" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:13.657s;--phase:-8.157s;--swing:15.00deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="348.7" cy="158.8" rx="226.8" ry="84.9" transform="rotate(80.2 348.7 158.8)" stroke="#c2c6c4" opacity="0.30"/></g>
+                </g>
+                <g class="orbit-path" style="--period:14.082s;--phase:-9.843s;--swing:15.36deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="357.9" cy="161.8" rx="230.4" ry="86.9" transform="rotate(85.5 357.9 161.8)" stroke="#b8b9bc" opacity="0.32"/></g>
+                </g>
+                <g class="orbit-path" style="--period:14.512s;--phase:-11.803s;--swing:13.29deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="368.1" cy="165.2" rx="233.5" ry="88.1" transform="rotate(91.1 368.1 165.2)" stroke="#a7a9ac" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:14.947s;--phase:-13.946s;--swing:12.10deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="379.0" cy="168.7" rx="236.5" ry="88.7" transform="rotate(97.0 379.0 168.7)" stroke="#c2c6c4" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:15.388s;--phase:-0.746s;--swing:13.42deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="390.5" cy="172.2" rx="239.6" ry="88.8" transform="rotate(103.2 390.5 172.2)" class="orbit-accent" stroke="#d9ff00"/></g>
+                </g>
+                <g class="orbit-path" style="--period:15.835s;--phase:-2.406s;--swing:14.40deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="402.4" cy="175.5" rx="243.2" ry="88.6" transform="rotate(109.7 402.4 175.5)" stroke="#a7a9ac" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:16.286s;--phase:-3.921s;--swing:12.88deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="414.6" cy="178.4" rx="247.8" ry="88.2" transform="rotate(116.4 414.6 178.4)" stroke="#c2c6c4" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:16.743s;--phase:-5.330s;--swing:11.21deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="426.8" cy="180.8" rx="253.4" ry="87.9" transform="rotate(123.4 426.8 180.8)" stroke="#b8b9bc" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:17.205s;--phase:-6.758s;--swing:11.90deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="438.8" cy="182.6" rx="260.2" ry="87.9" transform="rotate(130.7 438.8 182.6)" stroke="#a7a9ac" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:17.671s;--phase:-8.370s;--swing:13.21deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="450.5" cy="183.8" rx="268.2" ry="88.3" transform="rotate(138.1 450.5 183.8)" stroke="#c2c6c4" opacity="0.34"/></g>
+                </g>
+                <g class="orbit-path" style="--period:18.143s;--phase:-10.299s;--swing:12.36deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="461.7" cy="184.3" rx="277.2" ry="89.3" transform="rotate(145.6 461.7 184.3)" stroke="#b8b9bc" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:18.619s;--phase:-12.589s;--swing:10.51deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="472.2" cy="184.1" rx="286.9" ry="91.0" transform="rotate(153.3 472.2 184.1)" stroke="#a7a9ac" opacity="0.35"/></g>
+                </g>
+                <g class="orbit-path" style="--period:19.100s;--phase:-15.168s;--swing:10.52deg">
+                  <g transform="translate(0 51) scale(1 .7)" stroke-width=".92"><ellipse cx="481.9" cy="183.4" rx="297.0" ry="93.4" transform="rotate(161.0 481.9 183.4)" stroke="#c2c6c4" opacity="0.35"/></g>
+                </g>
+              </svg>
+              <canvas class="orbit-drawing" hidden></canvas>
+            </div>
+            <svg class="orbit-center" viewBox="0 0 800 358" fill="none">
+              <defs>
+                <radialGradient id="node-glow">
+                  <stop stop-color="#d9ff00" stop-opacity=".34"/>
+                  <stop offset="1" stop-color="#d9ff00" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle class="orbit-halo" cx="365" cy="177" r="18" fill="url(#node-glow)"/>
+              <circle cx="365" cy="177" r="4.4" fill="#d9ff00"/>
             </svg>
           </div>
-          <div class="controls">
-            <label for="volts">Voltage <output id="voltsOut">6 V</output></label>
-            <input type="range" id="volts" min="1" max="12" step="1" value="6">
-            <label for="ohms">Resistance <output id="ohmsOut">3 Ω</output></label>
-            <input type="range" id="ohms" min="1" max="12" step="1" value="3">
-            <p class="readout" id="circuitRead" aria-live="polite"></p>
-          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="scene scene-code" id="scene-code" role="tabpanel" aria-labelledby="pick-code" hidden>
-          <div class="editor">
-            <div class="gutter" id="gutter" aria-hidden="true">1</div>
-            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Lesson code. You can edit it." readonly></textarea>
+
+    <section class="shift" id="shift" aria-labelledby="shift-title">
+      <h2 id="shift-title" class="sr-only">What is changing?</h2>
+      <div class="shift-stage">
+        <article class="shift-scene shift-information">
+          <div class="wrap shift-copy">
+            <h3>The internet democratized<br class="shift-break"> information.</h3>
           </div>
-          <div class="out" aria-live="polite">
-            <p class="out-label">Output</p>
-            <pre id="out" class="idle">Waiting for the first run.</pre>
-            <div class="loop-says" id="loopSays" hidden>
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 19 12 5l8 9zM28 14l8-9 2 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="28" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="26" r="2" fill="currentColor"/><circle cx="29.5" cy="26" r="2" fill="currentColor"/><path d="M21.5 32q2.5 2 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <p id="loopText"></p>
+        </article>
+        <article class="shift-scene shift-intelligence">
+          <div class="wrap shift-copy">
+            <h3>AI is democratizing<br class="shift-break"> intelligence.</h3>
+          </div>
+        </article>
+        <article class="shift-scene shift-capability">
+          <div class="wrap shift-copy">
+            <h3>The next frontier is<br class="shift-break"> <em>capability.</em></h3>
+            <p class="shift-summary">When everyone has access to intelligence, what matters is what people can do with it.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gap" id="experience" aria-labelledby="gap-title">
+      <div class="wrap">
+        <div class="section-head gap-head">
+          <h2 id="gap-title">Having the answer isn't the same as understanding the problem.</h2>
+          <p class="lead">AI can give us answers in seconds. But knowing whether an answer is useful, what it leaves out and how to act on it requires something more: human judgment.</p>
+        </div>
+        <div class="gap-workspace" id="spam-experiment" data-stage="intro">
+          <div class="gap-score">
+            <h3>Getting an answer</h3>
+            <p class="gap-number">95%</p>
+            <p>Of emails classified correctly.</p>
+          </div>
+          <div class="gap-reasoning light">
+            <h3>Understanding the problem</h3>
+            <div class="gap-stages" id="spam-stages" hidden>
+              <div class="gap-pane" id="spam-inbox">
+                <div class="gap-inbox-copy">
+                  <div id="spam-intro">
+                    <h4 id="spam-question" tabindex="-1">Would you trust an AI that's right 95% of the time?</h4>
+                    <p>It was tested on 100 emails to see if it could spot spam. Sounds reliable, doesn't it?</p>
+                  </div>
+                  <div id="spam-evidence" inert>
+                    <h4 class="gap-number" id="spam-result" tabindex="-1">0 out of 5.</h4>
+                    <p>The AI didn't catch a single spam email. It marked every email as safe.</p>
+                  </div>
+                </div>
+                <figure class="gap-inbox">
+                  <div class="gap-grid" id="spam-messages" role="img" aria-label="100 test emails"></div>
+                  <template id="spam-envelope">
+                    <svg viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+                      <rect x="2" y="2.25" width="28" height="19.5" rx="2.75"/>
+                      <path d="m 5.5 6 10.5 7.5 L 26.5 6"/>
+                    </svg>
+                  </template>
+                  <figcaption id="spam-caption">100 test emails</figcaption>
+                </figure>
+                <button class="btn gap-action" type="button" id="spam-reveal">Let's find out <span aria-hidden="true">↓</span></button>
+                <button class="btn gap-action" type="button" id="spam-compare" hidden>Compare two AIs <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="gap-pane" id="spam-decision" inert>
+                <h4 id="spam-decision-title" tabindex="-1">Now, which AI would you choose?</h4>
+                <p>Both were tested on the same 100 emails.</p>
+                <div class="gap-models" role="group" aria-labelledby="spam-decision-title">
+                  <button type="button" class="gap-model" data-model="a" aria-pressed="false">
+                    <strong>AI A</strong><span class="gap-model-score">95% accuracy</span>
+                    <span>Catches 0 of 5 spam emails</span><span>Flags 0 genuine emails</span>
+                  </button>
+                  <button type="button" class="gap-model" data-model="b" aria-pressed="false">
+                    <strong>AI B</strong><span class="gap-model-score">94% accuracy</span>
+                    <span>Catches all 5 spam emails</span><span>Flags 6 genuine emails</span>
+                  </button>
+                </div>
+                <div class="gap-outcome" id="spam-outcome" inert>
+                  <div class="gap-feedback">
+                    <p id="spam-feedback"></p>
+                    <p>Which mistake matters more depends on your goal: letting spam through or risking a genuine email being missed.</p>
+                  </div>
+                  <p class="gap-takeaway">Getting an answer is easy. Knowing what to do with it is <em>capability.</em></p>
+                </div>
+                <button class="text-button" type="button" id="spam-replay">Replay experiment <span aria-hidden="true">↺</span></button>
+              </div>
             </div>
-            <div class="code-actions">
-              <button class="btn btn-lime btn-sm" id="run" disabled>Run</button>
-              <button class="btn btn-line btn-sm" id="reset" disabled>Reset</button>
-              <button class="chip" id="breakBtn" data-line="people = 0" disabled>Try people = 0</button>
-              <button class="chip chip-fix" id="fixBtn" disabled>Add a check</button>
+            <p class="sr-only" id="spam-live" role="status" aria-atomic="true"></p>
+            <details class="gap-explanation" open>
+              <summary>Read the explanation</summary>
+              <p>Of 100 emails, 95 were genuine and five were spam. AI A marked all 100 as safe. It got 95 right and missed every spam email. AI B caught all five spam emails but flagged six genuine emails, so it got 94 right. Which system you choose depends on which mistake you can afford to make.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light matters" id="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div>
+          <h2 id="why-title"><span>The world is</span> <span>changing faster</span> <span>than the way we</span> <span>learn.</span></h2>
+          <p class="lead">AI is changing how people write software, solve problems, make decisions and create new things. As those tools become easier to access, people need more chances to practice using them thoughtfully.</p>
+          <p class="origin-note">Built in India. For a world in transition.</p>
+        </div>
+        <figure class="network-art" aria-label="Independent points become a connected system">
+          <svg viewBox="0 0 616 358" role="img" aria-labelledby="why-art-title">
+            <title id="why-art-title">Independent points become a connected system</title>
+            <g class="why-lines" fill="none">
+              <path class="why-branch" d="M74 82L200 177" pathLength="100" style="--cycle:4.8s;--phase:-0.58s"/>
+              <path class="why-branch" d="M200 177L142 273" pathLength="100" style="--cycle:5.6s;--phase:-3.64s"/>
+              <path class="why-branch" d="M79 185L200 177" pathLength="100" style="--cycle:3.9s;--phase:-1.44s"/>
+              <path class="why-branch" d="M200 177L258 81" pathLength="100" style="--cycle:6.4s;--phase:-5.63s"/>
+              <path class="why-branch" d="M200 177L277 258" pathLength="100" style="--cycle:5.1s;--phase:-1.02s"/>
+              <path class="why-branch" d="M319 157L254 192" pathLength="100" style="--cycle:4.3s;--phase:-2.37s"/>
+              <path class="why-branch" d="M319 157L379 49" pathLength="100" style="--cycle:6.7s;--phase:-5.23s"/>
+              <path class="why-branch why-accent" d="M415 212L319 157" pathLength="100" style="--cycle:5.8s;--phase:-2.38s"/>
+              <path class="why-branch why-accent" d="M319 157L447 105" pathLength="100" style="--cycle:4.6s;--phase:-0.46s"/>
+              <path class="why-branch why-accent" d="M319 157L373 299" pathLength="100" style="--cycle:6.1s;--phase:-4.33s"/>
+              <path class="why-branch" d="M447 105L362 157" pathLength="100" style="--cycle:3.7s;--phase:-1.74s"/>
+              <path class="why-branch" d="M447 105L522 44" pathLength="100" style="--cycle:5.3s;--phase:-1.38s"/>
+              <path class="why-branch why-accent" d="M447 105L538 176" pathLength="100" style="--cycle:4.1s;--phase:-3.53s"/>
+              <path class="why-branch why-accent" d="M447 105L415 212" pathLength="100" style="--cycle:6.5s;--phase:-3.96s"/>
+              <path class="why-branch" d="M415 212L391 299" pathLength="100" style="--cycle:5.9s;--phase:-1.71s"/>
+              <path class="why-branch why-accent" d="M415 212L488 297" pathLength="100" style="--cycle:4.9s;--phase:-2.25s"/>
+              <path class="why-branch why-accent" d="M538 176L415 212" pathLength="100" style="--cycle:6.2s;--phase:-0.50s"/>
+              <path class="why-branch" d="M488 297L538 176" pathLength="100" style="--cycle:4.4s;--phase:-3.26s"/>
+              <path class="why-branch" d="M538 176L581 246" pathLength="100" style="--cycle:5.7s;--phase:-3.25s"/>
+              <path class="why-branch" d="M538 176L583 113" pathLength="100" style="--cycle:3.8s;--phase:-1.25s"/>
+              <path class="why-branch" d="M447 105L489 44" pathLength="100" style="--cycle:6.8s;--phase:-6.39s"/>
+              <path class="why-branch why-accent" d="M200 177L319 157" pathLength="100" style="--cycle:5.5s;--phase:-2.86s"/>
+            </g>
+            <g class="why-nodes">
+              <circle cx="48" cy="137" r="2.4"/><circle cx="74" cy="82" r="3.2"/><circle cx="79" cy="185" r="3"/><circle cx="111" cy="224" r="2"/><circle cx="142" cy="273" r="4"/>
+              <circle cx="200" cy="177" r="6"/><circle cx="258" cy="81" r="4"/><circle cx="277" cy="258" r="4"/><circle cx="319" cy="157" r="7"/>
+              <circle cx="379" cy="49" r="4"/><circle cx="373" cy="299" r="4"/><circle cx="415" cy="212" r="6"/><circle cx="447" cy="105" r="7"/>
+              <circle cx="488" cy="297" r="4"/><circle cx="522" cy="44" r="3"/><circle cx="538" cy="176" r="6"/><circle cx="581" cy="246" r="3"/><circle cx="583" cy="113" r="3"/>
+            </g>
+            <g class="why-core"><circle cx="319" cy="157" r="2.8"/><circle cx="447" cy="105" r="2.8"/><circle cx="538" cy="176" r="2.8"/></g>
+          </svg>
+
+        </figure>
+      </div>
+    </section>
+
+    <section class="section introduction" id="learn" aria-labelledby="learn-title">
+      <div class="wrap product-heading">
+        <h2 id="learn-title"><span>Learn by building.</span> <span>Grow by adapting.</span></h2>
+        <p class="lead">Learn through interactive lessons, build real-world applications, and develop the ability to adapt when the problem changes — with AI by your side.</p>
+      </div>
+
+      <div class="product-runway">
+        <div class="product-stage">
+          <div class="wrap product-cards">
+            <article class="product-card product-learn light">
+              <h3>Learn.</h3>
+              <p class="product-statement">Understand how things work.</p>
+              <div class="product-concept">
+                <div class="product-concept-head"><span>Cart logic</span><small data-preview-name="pizza">Margherita pizza</small></div>
+                <dl class="product-equation">
+                  <div><dt>Price</dt><dd data-preview-price="pizza">₹299</dd></div>
+                  <div><dt>Quantity</dt><dd>1</dd></div>
+                  <div><dt>Item total</dt><dd data-preview-price="pizza">₹299</dd></div>
+                </dl>
+                <div class="product-gate"><span><strong>Available?</strong><small>Yes · Include in the order</small></span></div>
+              </div>
+            </article>
+
+            <article class="product-card product-build">
+              <h3>Build.</h3>
+              <p class="product-statement">Turn what you know into something real.</p>
+              <div class="product-receipt">
+                <div class="product-receipt-head"><strong>Your cart</strong><span>Food-ordering app</span></div>
+                <ul>
+                  <li><span data-preview-name="pizza">Margherita pizza</span><span data-preview-price="pizza">₹299</span></li>
+                  <li><span data-preview-name="bread">Garlic bread</span><span data-preview-price="bread">₹149</span></li>
+                  <li><span data-preview-name="coffee">Cold coffee</span><span data-preview-price="coffee">₹129</span></li>
+                </ul>
+                <div class="product-total"><span>Order total</span><strong id="product-preview-total">₹577</strong></div>
+              </div>
+            </article>
+
+            <article class="product-card product-adapt light">
+              <h3>Adapt.</h3>
+              <p class="product-statement">Learn to respond when things change.</p>
+              <div class="product-change">
+                <div class="product-change-head"><span>Already in the cart</span><span>Qty 1</span></div>
+                <div class="product-changed-item">
+                  <div><strong data-preview-name="bread">Garlic bread</strong><small data-preview-price="bread">₹149</small></div>
+                  <span class="product-stock">Unavailable</span>
+                </div>
+                <p>What should your application do now?</p>
+              </div>
+            </article>
+          </div>
+          <div class="wrap product-invitation">
+            <p>See what happens when the problem changes.</p>
+            <a class="text-link" href="#project">Try the project challenge <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section project light" id="project" aria-labelledby="project-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="project-title">What happens when the problem changes?</h2>
+          <p class="lead">You've built your first application. It works. But the real world rarely follows the original plan. Experience how learning on loopy prepares you for what happens next.</p>
+        </div>
+        <div class="project-workbench" id="cart-demo">
+          <div class="cart">
+            <div class="cart-head"><div><p class="small-label">Food-ordering application</p><h3>Your cart</h3></div><span class="sample-label">Simulated checkout</span></div>
+            <ul class="cart-items" id="cart-items">
+              <li data-item="pizza">
+                <div class="cart-item"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 32 19 6c6 1 12 5 15 11L7 32Z M16 11c6 1 10 4 13 9"/><circle cx="19" cy="18" r="2"/><circle cx="15" cy="25" r="1.5"/></svg><div><strong>Margherita pizza</strong><span>₹299 each</span><p class="item-status" hidden>Unavailable</p></div></div>
+                <div class="stepper cart-qty" role="group" aria-label="Margherita pizza quantity"><button type="button" data-quantity="-1" aria-label="Remove one Margherita pizza" disabled>−</button><output>1</output><button type="button" data-quantity="1" aria-label="Add one Margherita pizza" disabled>+</button></div>
+              </li>
+              <li data-item="bread">
+                <div class="cart-item"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M10 32c-4-2-4-6-1-9L23 8c6-5 13 1 10 7L19 30c-3 3-6 4-9 2Z M16 19l6 4m-2-9 6 4m-2-9 6 4"/></svg><div><strong>Garlic bread</strong><span>₹149 each</span><p class="item-status" hidden>Unavailable</p></div></div>
+                <div class="stepper cart-qty" role="group" aria-label="Garlic bread quantity"><button type="button" data-quantity="-1" aria-label="Remove one garlic bread" disabled>−</button><output>1</output><button type="button" data-quantity="1" aria-label="Add one garlic bread" disabled>+</button></div>
+              </li>
+              <li data-item="coffee">
+                <div class="cart-item"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 13h18l-3 21H14l-3-21Zm-2 0h22m-5 11H14m7-11 4-8h6m-19 5h16"/></svg><div><strong>Cold coffee</strong><span>₹129 each</span><p class="item-status" hidden>Unavailable</p></div></div>
+                <div class="stepper cart-qty" role="group" aria-label="Cold coffee quantity"><button type="button" data-quantity="-1" aria-label="Remove one cold coffee" disabled>−</button><output>1</output><button type="button" data-quantity="1" aria-label="Add one cold coffee" disabled>+</button></div>
+              </li>
+            </ul>
+            <div class="cart-total"><span id="cart-total-label">Order total</span><output id="cart-total">₹577</output></div>
+            <div class="cart-bottom">
+              <button type="button" class="button button-dark" id="test-checkout" disabled>Test checkout <span aria-hidden="true">→</span></button>
+              <p id="checkout-result" role="status"></p>
+            </div>
+          </div>
+          <div class="project-panel">
+            <ol class="project-progress" aria-label="Learning progression">
+              <li data-project-step="0" aria-current="step">Ask</li><li data-project-step="1">Try</li><li data-project-step="2">Build</li><li data-project-step="3">Prove</li><li data-project-step="4">Share</li>
+            </ol>
+            <div class="project-stage" id="project-ask">
+              <h3 tabindex="-1">Your first project.</h3>
+              <p>A customer should be able to select available items and pay the correct amount. How would you check that your application works?</p>
+              <button type="button" id="start-project" class="button button-line" disabled>Let's test it. <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="project-stage" id="project-try" hidden>
+              <h3 tabindex="-1">Experiment with your app.</h3>
+              <p>Change a quantity, check the new total, then test checkout.</p>
+              <a class="text-link project-cart-link" href="#cart-demo">Go to the cart <span aria-hidden="true">↑</span></a>
+              <button type="button" id="change-requirement" class="button button-line" disabled>Change the requirement <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="project-stage" id="project-build" hidden>
+              <h3 tabindex="-1">The problem changed.</h3>
+              <p>Garlic bread has gone out of stock, but it's already in the customer's cart. What should your application do?</p>
+              <fieldset id="cart-decisions">
+                <legend class="sr-only">Choose how to handle an unavailable item</legend>
+                <label><input type="radio" name="cart-decision" value="ignore"> Keep the original order</label>
+                <label><input type="radio" name="cart-decision" value="cancel"> Cancel the entire order</label>
+                <label><input type="radio" name="cart-decision" value="adapt"> Notify the customer and ask before removing the item</label>
+              </fieldset>
+              <button type="button" class="button button-lime" id="confirm-cart" hidden>Simulate customer confirmation</button>
+            </div>
+            <div id="project-verify" hidden>
+              <div class="project-stage" id="project-prove" hidden>
+                <h3 tabindex="-1">You've adapted it. Now prove it.</h3>
+                <p>Change availability or quantities, then test checkout again.</p>
+                <a class="text-link project-cart-link" href="#test-checkout">Go to checkout <span aria-hidden="true">↑</span></a>
+              </div>
+              <div class="project-stage" id="project-share" hidden>
+                <h3 tabindex="-1">You didn't just complete a task. You adapted a solution.</h3>
+                <ul class="project-evidence" aria-label="Evidence from this session">
+                  <li>Identified that garlic bread became unavailable.</li>
+                  <li>Chose to notify the customer and confirmed removal.</li>
+                  <li id="project-preserved">Preserved the available items.</li>
+                  <li>Recalculated the order using the updated cart.</li>
+                  <li id="project-test-evidence"></li>
+                </ul>
+                <details class="project-reflection" id="project-reflection">
+                  <summary>Explain your decision</summary>
+                  <label for="project-explanation">Why check availability before checkout?</label>
+                  <select id="project-explanation">
+                    <option value="">Choose an explanation</option>
+                    <option value="available">So customers pay only for items they can receive.</option>
+                    <option value="unchanged">So the original total stays the same.</option>
+                  </select>
+                  <p id="project-reflection-result" role="status"></p>
+                </details>
+              </div>
+              <div class="stock-controls" aria-label="Test item availability">
+                <button type="button" data-stock="pizza" aria-pressed="false">Margherita pizza</button>
+                <button type="button" data-stock="bread" aria-pressed="true">Garlic bread</button>
+                <button type="button" data-stock="coffee" aria-pressed="false">Cold coffee</button>
+              </div>
+            </div>
+            <p id="project-feedback" class="project-feedback" role="status"></p>
+            <div class="project-tools">
+              <details id="project-hint"><summary>Ask Loop for a hint.</summary><div class="loop-note"><img src="assets/loop.png" width="34" height="34" alt=""><div><p id="project-hint-text">Start with what the customer should be able to put in the cart.</p><small>Guided hint for this example</small></div></div></details>
+              <button type="button" id="reset-cart" class="text-button" disabled>Reset example</button>
+            </div>
+            <noscript><p>Enable JavaScript to test the cart. With one of each item, removing garlic bread changes the order from ₹577 to ₹428.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="builder-journey" id="subjects" aria-labelledby="lessons-title">
+      <h2 class="sr-only" id="lessons-title">An expense tracker, from first build to verified fix</h2>
+      <div class="builder-stage" id="lessons">
+        <div class="builder-device">
+          <div class="builder-lid">
+            <div class="builder-display">
+              <div class="builder-chrome"><span>Expense tracker</span><span>Illustrative workspace</span></div>
+              <div class="builder-track">
+                <article class="builder-scene builder-first">
+                  <h3>Anyone can build something now.</h3>
+                  <div class="builder-columns">
+                    <div class="builder-editor">
+                      <p class="builder-prompt"><span>You → AI</span>Build a small expense tracker that adds up what I spend.</p>
+                      <pre class="builder-code"><code>const expenses = [
+  { id: "A01", amount: 150 },
+  { id: "A02", amount: 500 }
+];
+const total = expenses.reduce(
+  (sum, item) =&gt; sum + item.amount, 0
+);</code></pre>
+                    </div>
+                    <div class="builder-receipt builder-first-receipt">
+                      <h4>Expenses</h4>
+                      <ul><li><span>Coffee</span><span>₹150</span></li><li><span>Groceries</span><span>₹500</span></li></ul>
+                      <p class="builder-total"><span>Total</span><strong>₹650</strong></p>
+                    </div>
+                  </div>
+                </article>
+                <article class="builder-scene builder-failure">
+                  <h3>Until something breaks.</h3>
+                  <div class="builder-columns">
+                    <div class="builder-receipt">
+                      <h4>Expenses</h4>
+                      <ul>
+                        <li><span>Coffee <small>A01</small></span><span>₹150</span></li>
+                        <li><span>Groceries <small>A02</small></span><span>₹500</span></li>
+                        <li class="builder-duplicate"><span>Groceries <small>A02 · Repeated</small></span><span>₹500</span></li>
+                      </ul>
+                      <p class="builder-total builder-wrong"><span>Total</span><span class="builder-amount"><strong aria-hidden="true" class="builder-before">₹650</strong><strong class="builder-after">₹1,150</strong></span></p>
+                    </div>
+                    <p class="builder-question">Why is the same transaction being counted twice?</p>
+                  </div>
+                </article>
+                <article class="builder-scene builder-system">
+                  <h3>Understand what's underneath.</h3>
+                  <ol class="builder-flow" aria-label="How the expense tracker processes a transaction">
+                    <li><strong>Input</strong><span>Groceries · ₹500</span></li>
+                    <li><strong>Validation</strong><span>Is the amount valid?</span></li>
+                    <li class="builder-id"><strong>Transaction ID</strong><span>Has A02 arrived already?</span></li>
+                    <li><strong>Stored data</strong><span>Saved expenses</span></li>
+                    <li><strong>Calculated total</strong><span>Sum of saved amounts</span></li>
+                  </ol>
+                  <div class="builder-columns builder-system-notes">
+                    <div class="builder-loop"><img src="assets/loop.png" alt="" width="34" height="34"><div><strong>Loop</strong><p>What makes each transaction unique? What happens if the same transaction arrives twice?</p></div></div>
+                    <div class="builder-fix"><p>The app checks the amount but lets the same ID through twice.</p><code>if (seen.has(id)) return;</code><p>Check the ID before saving the expense.</p></div>
+                  </div>
+                </article>
+                <article class="builder-scene builder-engineer">
+                  <h3>Build with AI. Think for yourself.</h3>
+                  <div class="builder-columns">
+                    <div class="builder-tests">
+                      <p class="builder-applied"><strong>Correction applied</strong><code>if (seen.has(id)) return;</code></p>
+                      <ul aria-label="Verification results">
+                        <li><span>New valid transaction</span><strong>Accepted</strong></li>
+                        <li><span>Duplicate transaction</span><strong>Prevented</strong></li>
+                        <li><span>Invalid amount</span><strong>Rejected</strong></li>
+                      </ul>
+                      <p class="builder-next-test"><strong>Loop</strong> Which edge case would you test next?</p>
+                    </div>
+                    <div class="builder-receipt">
+                      <h4>Original expenses</h4>
+                      <ul><li><span>Coffee</span><span>₹150</span></li><li><span>Groceries</span><span>₹500</span></li></ul>
+                      <p class="builder-total"><span>Verified total</span><strong>₹650</strong></p>
+                    </div>
+                  </div>
+                </article>
+                <article class="builder-scene builder-finale">
+                  <h3>Start small. <br>Build beyond what you <br><em>thought possible.</em></h3>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="builder-base" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section methodology" id="loop" aria-labelledby="loop-title">
+      <div class="wrap">
+        <div class="center">
+          <h2 id="loop-title">Capability is built in loops.</h2>
+          <p class="lead">Ask a better question. Try an approach, see what happens, and carry what you learn into the next challenge.</p>
+        </div>
+        <div class="ribbon-frame">
+        <svg class="ribbon" viewBox="0 0 840 300" id="ribbon" aria-hidden="true" fill="none">
+          <defs><path id="track" d="M420 150C502 72 560 46 639 46c80 0 132 42 132 104s-52 104-132 104c-79 0-137-26-219-104S280 46 201 46C121 46 69 88 69 150s52 104 132 104c79 0 137-26 219-104Z"/></defs>
+          <use href="#track" class="track-shadow"/>
+          <use href="#track" class="track-highlight"/>
+          <g id="stations">
+            <g><circle cx="608.55" cy="47.44" r="4"/><text x="608.55" y="26.44" text-anchor="middle">Ask</text></g>
+            <g><circle cx="669.72" cy="251.77" r="4"/><text x="669.72" y="287.77" text-anchor="middle">Try</text></g>
+            <g><circle cx="231.45" cy="47.44" r="4"/><text x="231.45" y="26.44" text-anchor="middle">Build</text></g>
+            <g><circle cx="170.28" cy="251.77" r="4"/><text x="170.28" y="287.77" text-anchor="middle">Prove</text></g>
+            <g><circle cx="420" cy="150" r="4"/><text x="420" y="192.00" text-anchor="middle">Share</text></g>
+          </g>
+          <circle id="static-signal" cx="608.55" cy="47.44" r="4.8"/>
+        </svg>
+
+          <span id="method-lens" aria-hidden="true" hidden></span>
+          <span id="method-signal" aria-hidden="true" hidden></span>
+        </div>
+        <ol class="loop-stages">
+          <li><strong>Ask</strong><span>Understand the problem and question what matters.</span></li>
+          <li><strong>Try</strong><span>Experiment with an approach.</span></li>
+          <li><strong>Build</strong><span>Turn understanding into something that works.</span></li>
+          <li><strong>Prove</strong><span>Test, explain and adapt the solution.</span></li>
+          <li><strong>Share</strong><span>Communicate the evidence and apply what you learned again.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section blackbook light" id="blackbook" aria-labelledby="blackbook-title">
+      <div class="wrap book-grid" id="students">
+        <div class="book-intro">
+          <p class="book-introducing">Introducing Capability BlackBook</p>
+          <h2 id="blackbook-title"><span>Don't just list your skills.</span> <span>Show them.</span></h2>
+          <p class="lead">A living record of what you've built, how you've solved problems, the decisions you've made, and how you've adapted when things changed.</p>
+          <p class="book-audience">Give educators and employers a deeper look at how you think, build and adapt.</p>
+          <p class="book-closing">Built through learning. Backed by evidence.</p>
+        </div>
+
+        <article class="book-portfolio" aria-labelledby="book-learner">
+          <div class="book-brand"><span class="wordmark">loopy<span>.</span></span><span>BlackBook</span></div>
+          <header class="book-profile">
+            <div class="book-avatar" aria-hidden="true">AR</div>
+            <div><h3 id="book-learner">Aarav Rao</h3><p>Aspiring software engineer</p></div>
+            <p class="book-preview">Concept preview · Planned<br>Fictional learner</p>
+          </header>
+
+          <div class="book-evidence">
+            <div class="book-tabs" role="tablist" aria-label="Capabilities explored" hidden>
+              <button type="button" role="tab" id="book-problem-tab" aria-controls="book-problem" aria-selected="true" aria-labelledby="book-problem-name" aria-describedby="book-problem-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 7v4m0 0L5 17m7-6 7 6"/><circle cx="12" cy="4.5" r="2.5"/><circle cx="4.5" cy="19" r="2.5"/><circle cx="19.5" cy="19" r="2.5"/></svg>
+                <span><strong id="book-problem-name">Problem-solving</strong><small id="book-problem-tag">Decisions &amp; reasoning</small></span>
+              </button>
+              <button type="button" role="tab" id="book-technical-tab" aria-controls="book-technical" aria-selected="false" tabindex="-1" aria-labelledby="book-technical-name" aria-describedby="book-technical-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 5l-4 14"/></svg>
+                <span><strong id="book-technical-name">Technical understanding</strong><small id="book-technical-tag">Logic &amp; implementation</small></span>
+              </button>
+              <button type="button" role="tab" id="book-testing-tab" aria-controls="book-testing" aria-selected="false" tabindex="-1" aria-labelledby="book-testing-name" aria-describedby="book-testing-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="3" y="4" width="11" height="13" rx="2"/><path d="m6 10 2 2 3-4m8 11 3 3"/><circle cx="17" cy="17" r="3"/></svg>
+                <span><strong id="book-testing-name">Testing &amp; debugging</strong><small id="book-testing-tag">Test cases &amp; outcomes</small></span>
+              </button>
+              <button type="button" role="tab" id="book-adapt-tab" aria-controls="book-adapt" aria-selected="false" tabindex="-1" aria-labelledby="book-adapt-name" aria-describedby="book-adapt-tag">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M3 7h12a4 4 0 0 1 4 4v1m-3-3 3 3 3-3M21 17H9a4 4 0 0 1-4-4v-1m-3 3 3-3 3 3"/></svg>
+                <span><strong id="book-adapt-name">Adaptability</strong><small id="book-adapt-tag">Changing requirements</small></span>
+              </button>
+            </div>
+          <div class="book-project">
+            <p class="book-kicker">Featured project evidence</p>
+            <h4>Food-ordering application</h4>
+            <div class="book-orders">
+              <div><span>Original order</span><strong>₹577</strong></div>
+              <span class="book-arrow" aria-hidden="true">→</span>
+              <div><span>Adapted order</span><strong>₹428</strong></div>
+            </div>
+            <p class="book-change">An unavailable ₹149 item was removed with customer confirmation, preserving the remaining order.</p>
+          </div>
+
+            <div class="book-viewer">
+              <section class="book-detail" id="book-problem" aria-labelledby="book-problem-title">
+                <h5 id="book-problem-title">Problem-solving</h5>
+                <p><strong>Original behavior</strong> Checkout totaled one pizza, one garlic bread and one coffee at ₹577.</p>
+                <p><strong>Decision</strong> Ask before removing the unavailable garlic bread so the customer can keep the rest of the order.</p>
+              </section>
+              <section class="book-detail" id="book-technical" aria-labelledby="book-technical-title">
+                <h5 id="book-technical-title">Technical understanding</h5>
+                <p><strong>Adapted implementation</strong> Recheck stock before checkout, update the cart after confirmation and recalculate from current quantities.</p>
+                <p><strong>Why it works</strong> The total reflects the items the kitchen can provide.</p>
+              </section>
+              <section class="book-detail" id="book-testing" aria-labelledby="book-testing-title">
+                <h5 id="book-testing-title">Testing &amp; debugging</h5>
+                <p><strong>Test cases</strong> All items available, one item unavailable, quantity changed after removal, and all items unavailable.</p>
+                <p><strong>Result</strong> Checkout accepted the adapted ₹428 order and blocked checkout for an empty cart.</p>
+              </section>
+              <section class="book-detail" id="book-adapt" aria-labelledby="book-adapt-title">
+                <h5 id="book-adapt-title">Adaptability</h5>
+                <p><strong>Changed requirement</strong> Garlic bread went out of stock after it had been added to the cart.</p>
+                <p><strong>Response</strong> Remove it with confirmation, keep the pizza and coffee, and update the amount due to ₹428.</p>
+              </section>
+            </div>
+          </div>
+
+          <footer class="book-records">
+            <div><strong>Project-based practice</strong><p>AI tools permitted during learning. Evidence reflects work in an open learning environment.</p></div>
+            <div><strong>Controlled assessment</strong><p>Separate assessment conditions and restrictions apply. No assessment recorded.</p></div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="section opportunity" id="pilot" aria-labelledby="opportunity-title">
+      <div class="wrap opportunity-intro" id="partners">
+        <h2 id="opportunity-title"><span>Capability should</span> <span>create opportunity.</span></h2>
+        <ol class="opportunity-flow" aria-label="Learning leads to evidence and opportunity">
+          <li><span>Learning</span></li><li><span>Evidence</span></li><li><span>Opportunity</span></li>
+        </ol>
+      </div>
+      <div class="opportunity-runway">
+        <div class="opportunity-stage">
+          <div class="wrap audiences">
+            <div class="opportunity-entry opportunity-learners">
+              <article class="opportunity-card light">
+                <p class="opportunity-audience">For learners</p>
+                <h3>Build beyond the classroom.</h3>
+                <p>Develop practical capabilities, solve evolving problems and demonstrate what you can do.</p>
+                <a class="text-link" href="#early-access-form">Join early access <span aria-hidden="true">↗</span></a>
+              </article>
+            </div>
+            <div class="opportunity-entry opportunity-institutions">
+              <article class="opportunity-card" id="colleges">
+                <p class="opportunity-audience">For institutions</p>
+                <h3>Prepare learners for a changing world.</h3>
+                <p>Bring project-based learning, experimentation and practical evidence into education.</p>
+                <a class="text-link" href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">Discuss an institutional pilot <span aria-hidden="true">↗</span></a>
+              </article>
+            </div>
+            <div class="opportunity-entry opportunity-employers">
+              <article class="opportunity-card light" id="recruiters">
+                <p class="opportunity-audience">For employers</p>
+                <h3>Discover capability beyond credentials.</h3>
+                <p>Explore practical work, reasoning and controlled assessments to make more informed hiring decisions.</p>
+                <a class="text-link" href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20campus%20hiring">Discuss a hiring pilot <span aria-hidden="true">↗</span></a>
+              </article>
             </div>
           </div>
         </div>
+      </div>
+      <div class="wrap">
+        <details class="assessment-note" open>
+          <summary>Learning and assessment conditions</summary>
+          <p>Learning can include AI and external resources. Employer-defined assessments can set their own conditions, including limits on AI use.</p>
+        </details>
+      </div>
+    </section>
 
-        <ol class="ask-steps" id="askSteps" aria-label="The explanation, step by step"></ol>
-        <p class="ask-foot">Three sample lessons, prepared for this page. In loopy you ask your own question.</p>
+    <div class="closing" id="vision" tabindex="-1">
+      <div class="closing-stage">
+        <section class="vision" aria-labelledby="vision-title">
+          <div class="wrap center">
+            <h2 id="vision-title"><span>More intelligent machines.</span><span>More capable humans.</span></h2>
+            <p class="lead">The future of intelligence shouldn't just be about what our machines can become. It should be about what we can become.</p>
+          </div>
+        </section>
+        <section class="early-access" id="early-access" aria-labelledby="early-access-title">
+          <div class="wrap center-copy">
+            <h2 id="early-access-title">Become part of what's next.</h2>
+            <form id="early-access-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzinLIsHduhZDIZDnai3VLmf2qdiGReicjgaKDWGKFNTstQYSkHQhhE3fCU2Zi6Z2ZU/exec" novalidate>
+              <div class="early-access-controls">
+                <label class="sr-only" for="early-access-email">Email address</label>
+                <input id="early-access-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="Your email address" aria-describedby="early-access-note early-access-status" required>
+                <button class="btn btn-lime" type="submit" disabled>Join early access</button>
+              </div>
+              <p class="note" id="early-access-note">Free early access.</p>
+              <p class="preview-note" id="waitlist-preview" hidden>Preview mode. The form tests signup without sending your email.</p>
+              <p id="early-access-status" class="early-access-status" role="status" tabindex="-1"></p>
+              <noscript><p class="note">Enable JavaScript to join the waitlist.</p></noscript>
+            </form>
+          </div>
+        </section>
+      </div>
+      <span class="closing-signup-anchor" aria-hidden="true"></span>
+    </div>
+
+    <section class="principles" id="rules" aria-label="Our principles">
+      <div class="wrap">
+        <details>
+          <summary>Our principles</summary>
+          <ul class="rule-list">
+            <li><h3>Only proof counts as proof.</h3><p>We plan to keep practice separate from graded evidence.</p></li>
+            <li><h3>AI explains. People decide.</h3><p>AI can answer questions and give hints. People set the assessment criteria and review flags.</p></li>
+            <li><h3>Asking for help costs nothing.</h3><p>Our design treats hints as part of learning and keeps hint use private.</p></li>
+            <li><h3>Your profile is yours.</h3><p>We plan to let you choose who sees your work, set an expiry date and revoke access.</p></li>
+            <li><h3>No loans. No guarantees.</h3><p>We make no promises about jobs or salaries.</p></li>
+            <li><h3>No leaderboards.</h3><p>We focus on what you can build and explain.</p></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-navigation">
+      <div class="wrap footer-inner">
+        <nav aria-label="Explore loopy">
+          <h2>Explore</h2>
+          <a href="#vision">Vision</a>
+          <a href="#experience">Experience</a>
+          <a href="#loop">Methodology</a>
+          <a href="#early-access">Early access</a>
+        </nav>
+        <nav aria-label="Partnerships and contact">
+          <h2>Work with loopy</h2>
+          <a href="#pilot">Partnerships</a>
+          <a href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">Discuss an institutional pilot</a>
+          <a href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20campus%20hiring">Discuss a hiring pilot</a>
+          <a href="mailto:chetan@loopy.school">Contact</a>
+        </nav>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="claim">
-  <div class="wrap">
-    <p class="claim-text">269 million students are in higher education worldwide.<sup>*</sup> Most were taught to watch. We teach them to ask, to try, and to prove it.</p>
-    <p class="claim-src">* Enrolment in 2024. UNESCO, Higher Education Global Trends Report, <a href="https://thepienews.com/global-he-enrolment-reaches-269-million-as-student-mobility-triples/">as reported by The PIE News</a>.</p>
-  </div>
-</section>
-
-<section class="loop" id="loop">
-  <div class="wrap">
-    <h2>One loop, from your first question to a shortlist</h2>
-    <div class="ribbon" aria-hidden="true">
-      <svg viewBox="0 0 1200 420" id="ribbon">
-        <defs>
-          <linearGradient id="liquid" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stop-color="#7B3DFF"/><stop offset=".36" stop-color="#FF3D9A"/><stop offset=".68" stop-color="#FF8A1F"/><stop offset="1" stop-color="#D9FF00"/>
-          </linearGradient>
-          <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
-        </defs>
-        <path d="M600 210C720 90 1040 60 1040 210S720 330 600 210 160 60 160 210 480 330 600 210Z" fill="none" stroke="url(#liquid)" stroke-width="44" filter="url(#glow)" opacity=".55"/>
-        <path id="track" d="M600 210C720 90 1040 60 1040 210S720 330 600 210 160 60 160 210 480 330 600 210Z" fill="none" stroke="url(#liquid)" stroke-width="40" stroke-linecap="round"/>
-        <path d="M600 210C720 90 1040 60 1040 210S720 330 600 210 160 60 160 210 480 330 600 210Z" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
-        <g id="stations"></g>
-        <circle id="token" r="11" fill="#fff" stroke="#000" stroke-width="3" cx="600" cy="210"/>
-      </svg>
-    </div>
-    <ol class="steps">
-      <li><h3>Ask</h3><p>Type a question in your own words, in any subject. loopy answers with a short lesson made for that question.</p></li>
-      <li><h3>Try</h3><p>Pause at any moment and change what is on screen: the numbers, the diagram or the code.</p></li>
-      <li><h3>Build</h3><p>Assignments that keep growing. The requirements change, so your work has to adapt.</p></li>
-      <li><h3>Prove</h3><p>A new problem, graded on our servers, with AI help switched off.</p></li>
-      <li><h3>Share</h3><p>Your results become a Skill Profile. You decide who sees it, and for how long.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="asks" id="subjects">
-  <div class="wrap">
-    <h2>Any subject. Your question.</h2>
-    <p class="lead">A lesson starts from what you want to know, not from where a course happens to begin.</p>
-    <ul class="q-cloud">
-      <li><button data-scene="money">Why does money grow faster the longer I leave it invested?</button></li>
-      <li>Why does an arch bridge stay up?</li>
-      <li><button data-scene="circuit">What happens to the current if I double the resistance?</button></li>
-      <li>What does a p-value actually tell me?</li>
-      <li>How does a hash map find things so fast?</li>
-      <li><button data-scene="code">How do I split a bill equally in Python?</button></li>
-      <li>Why do prices rise when supply falls?</li>
-      <li>How does a transformer step voltage down?</li>
-      <li>What is the difference between stress and strain?</li>
-      <li>How do I read a balance sheet?</li>
-      <li>Why does normalising a database matter?</li>
-    </ul>
-    <p class="note">The three questions in lime play at the top of this page.</p>
-  </div>
-</section>
-
-<section class="feature" id="students">
-  <div class="wrap feature-grid">
-    <div class="feature-copy">
-      <p class="who-tag">For students</p>
-      <h2>Learn by changing things, then prove it once.</h2>
-      <ul>
-        <li>Ask in your own words and get a lesson made for your question.</li>
-        <li>Lessons are drawn in your browser, not streamed as video, so they stay light on mobile data.</li>
-        <li>Loop, our cat, gives hints in small steps and never hands over the answer.</li>
-        <li>A weekly goal you can miss a day of. There are no streaks to lose.</li>
-      </ul>
-    </div>
-    <div class="mock" aria-label="Illustration of a student's learning path">
-      <ul class="path">
-        <li class="done"><span class="dot">✓</span><div><b>First run</b><small>Completed</small></div></li>
-        <li class="done"><span class="dot">✓</span><div><b>Expense total</b><small>Completed</small></div></li>
-        <li class="now"><span class="dot">3</span><div><b>Equal split</b><small>In progress, 6 minutes left</small></div><span class="tag tag-lime">Resume</span></li>
-        <li class="lock"><span class="dot">4</span><div><b>Track who paid</b><small>Opens after the Equal split assignment</small></div></li>
-        <li class="proof"><span class="dot"></span><div><b>Proof task: Fuel cost splitter</b><small>Counts only if you choose to share it</small></div></li>
-      </ul>
-      <p class="mock-note">Illustration with sample data, from a Python path.</p>
-    </div>
-  </div>
-</section>
-
-<section class="feature flip" id="colleges">
-  <div class="wrap feature-grid">
-    <div class="feature-copy">
-      <p class="who-tag">For universities and colleges</p>
-      <h2>See how ready your batch is, every week.</h2>
-      <ul>
-        <li>One view from enrolled to proof-ready, by course and by skill.</li>
-        <li>Early warnings for students who are stuck, with a nudge one click away.</li>
-        <li>Shortlists for each employer, built only from students who chose to share.</li>
-        <li>Aggregate evidence you can place in an accreditation file.</li>
-      </ul>
-      <a class="btn btn-lime" href="#pilot">Bring loopy to your campus</a>
-    </div>
-    <div class="mock" aria-label="Illustration of a college dashboard">
-      <div class="bars">
-        <div><span>Enrolled</span><i style="--w:100%"></i><b>412</b></div>
-        <div><span>Active this week</span><i style="--w:70%"></i><b>287</b></div>
-        <div><span>Reached assignment 3</span><i style="--w:62%"></i><b>254</b></div>
-        <div><span>Proof-ready</span><i style="--w:23%"></i><b>96</b></div>
-        <div class="hi"><span>Shared a profile</span><i style="--w:15%"></i><b>61</b></div>
-      </div>
-      <div class="alert"><span>23 students have been stuck on assignment 3 for a week.</span><span class="tag">Send a nudge</span></div>
-      <p class="mock-note">Illustration with sample data.</p>
-    </div>
-  </div>
-</section>
-
-<section class="feature recruit" id="recruiters">
-  <div class="wrap">
-    <p class="who-tag">For recruiters</p>
-    <h2>Hire on proof, not on a college name.</h2>
-    <div class="feature-grid">
-      <div class="feature-copy">
-        <p class="lead">Every loopy profile opens down to the work: the task, how it was graded, and a replay of what the student did.</p>
-        <dl class="points">
-          <div><dt>Shortlist by skill</dt><dd>Filter candidates by skill labels backed by graded assignments, from universities you could never visit.</dd></div>
-          <div><dt>Open the evidence</dt><dd>See the rubric, how the task was supervised, and the student's work replayed step by step.</dd></div>
-          <div><dt>Know how sure we are</dt><dd>Each label says how much evidence stands behind it. One good afternoon is not the same as four graded tasks.</dd></div>
-          <div><dt>Shared with consent</dt><dd>A student shares a profile with your company, for a limited time. You never receive data they did not choose to send.</dd></div>
-        </dl>
-        <a class="btn btn-lime" href="mailto:chetan@loopy.school?subject=loopy%20for%20campus%20hiring">Talk to us about a pilot</a>
-      </div>
-      <div class="mock" aria-label="Illustration of a candidate profile">
-        <div class="cand">
-          <div class="cand-head"><span class="avatar">AS</span><div><b>Ananya S.</b><small>Engineering, class of 2027</small></div><span class="tag conf">Evidence: 3 graded tasks</span></div>
-          <dl>
-            <div><dt>Problem solving</dt><dd class="tag tag-lime">Demonstrated independently</dd></div>
-            <div><dt>Circuit analysis</dt><dd class="tag">Applied in an assignment</dd></div>
-            <div><dt>Explaining her work</dt><dd class="tag tag-lime">Demonstrated independently</dd></div>
-          </dl>
-          <div class="evidence"><div><b>Fuel cost splitter</b><small>Programming. Graded on the server, taken in a supervised campus session.</small></div><span class="tag">Replay the work</span></div>
-          <div class="evidence"><div><b>Divider network check</b><small>Circuits. Graded on the server, with a written explanation.</small></div><span class="tag">Replay the work</span></div>
-          <p class="expiry">Shared with your company until 7 March 2027. The student can withdraw it at any time.</p>
-        </div>
-        <p class="mock-note">Illustration with a fictional student.</p>
+    <a class="footer-wordmark" href="#top" aria-label="loopy home">
+      <span class="footer-logo-mask">
+        <img class="footer-logo-static" src="assets/loopy-footer-static.webp" width="1808" height="789" alt="" loading="lazy">
+        <img class="footer-logo-cutout" src="assets/loopy-footer-cutout.webp" width="1808" height="789" alt="" loading="lazy">
+      </span>
+    </a>
+    <div class="footer-bottom">
+      <div class="wrap footer-meta">
+        <small>© loopy</small>
+        <button class="text-button" id="motion-toggle" type="button" aria-pressed="false" hidden>Pause animations</button>
       </div>
     </div>
+  </footer>
   </div>
-</section>
-
-<section class="rules" id="rules">
-  <div class="wrap">
-    <h2>Rules we hold ourselves to</h2>
-    <ul class="rule-list">
-      <li><h3>Only proof counts as proof.</h3><p>A result reaches your profile only when it was graded on our servers. Practice never does.</p></li>
-      <li><h3>AI explains. It does not decide.</h3><p>AI helps answer your questions and gives hints. It never decides what your work is worth.</p></li>
-      <li><h3>Asking for help costs nothing.</h3><p>Hints never lower a score, and nobody else sees how many you used.</p></li>
-      <li><h3>Your profile is yours.</h3><p>You share it one employer at a time, you see the date access ends, and you can take it back.</p></li>
-      <li><h3>No loans. No guarantees.</h3><p>We do not sell income-share deals, and we do not promise jobs or salaries.</p></li>
-      <li><h3>No leaderboards.</h3><p>You are learning to build, not racing your classmates.</p></li>
-      <li><h3>A person reviews every flag.</h3><p>Our cheating checks can be wrong, so a flag starts a review. It is never an automatic penalty.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="early-access" id="early-access" aria-labelledby="early-access-title">
-  <div class="wrap early-access-grid">
-    <div>
-      <p class="early-access-eyebrow">EARLY ACCESS / 001</p>
-      <h2 id="early-access-title">The future of learning. <span>Be part of it.</span></h2>
-    </div>
-    <div class="early-access-signup">
-      <p class="lead">Get early access to loopy. Experiment with real engineering problems, build your technical intuition and help shape what learning looks like in the age of AI.</p>
-      <form id="early-access-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzinLIsHduhZDIZDnai3VLmf2qdiGReicjgaKDWGKFNTstQYSkHQhhE3fCU2Zi6Z2ZU/exec" novalidate>
-        <div class="early-access-controls">
-          <input id="early-access-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="Your email address" aria-label="Your email address" aria-describedby="early-access-note early-access-status" required>
-          <button class="btn btn-lime" type="submit" disabled>Join the waitlist</button>
-        </div>
-        <p class="note" id="early-access-note">Free early access. No credit card required.</p>
-        <p id="early-access-status" class="early-access-status" role="status" tabindex="-1"></p>
-        <noscript><p class="note">Enable JavaScript to join the waitlist.</p></noscript>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section class="pilot" id="pilot">
-  <div class="wrap">
-    <h2>Bring loopy to your campus, or to your next hire.</h2>
-    <p class="lead">We are opening our first pilots with universities, colleges and employers, wherever they are. Write to us and we will set up a call.</p>
-    <div class="row">
-      <a class="btn btn-black" href="mailto:chetan@loopy.school?subject=loopy%20pilot%20for%20our%20college">I am from a university</a>
-      <a class="btn btn-black" href="mailto:chetan@loopy.school?subject=loopy%20for%20campus%20hiring">I am hiring</a>
-      <span class="mail">chetan@loopy.school</span>
-    </div>
-    <p class="pilot-alt">A student? <a href="#early-access">Join the early-access waitlist.</a></p>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <a class="wordmark" href="#top" aria-label="loopy home">loopy<span>.</span></a>
-      <p>Prove what matters.</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="#loop">How it works</a>
-      <a href="#students">Students</a>
-      <a href="#colleges">Universities</a>
-      <a href="#recruiters">Recruiters</a>
-      <a href="#rules">Our rules</a>
-      <a href="mailto:chetan@loopy.school">Contact</a>
-    </nav>
-    <p class="small">© 2026 loopy</p>
-  </div>
-</footer>
-
-<script src="main.js" defer></script>
-<script src="waitlist.js" defer></script>
 </body>
 </html>
