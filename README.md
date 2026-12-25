@@ -4,36 +4,28 @@ The public website for loopy, served at `www.loopy.school`.
 
 It is a static site with no build step: plain HTML, CSS and JavaScript.
 
-Last updated: 7 December 2026
-
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole page: hero with the ask box (three sample lessons), the loop, the subject cloud, sections for students, colleges and recruiters, our rules, and the pilot call to action. |
-| `styles.css` | All styles. Colours and fonts are set as variables at the top. |
-| `main.js` | The ask box (a compound interest chart, a circuit and an editable Python lesson with a small interpreter) and the loop animation. |
+| `index.html`, `styles.css` | Human Frontier V5 website and responsive styles. |
+| `main.js`, `lessons.js`, `python.js` | Site interactions and interactive lesson demonstrations. |
+| `motion.js`, `closing.js` | Scroll-driven motion and the continuous closing film. |
+| `waitlist.js` | Early-access form connected to the production Google Apps Script endpoint. |
 | `404.html` | Page shown for unknown addresses. |
-| `assets/favicon.svg`, `assets/og.png` | Browser icon and the image shown when the link is shared. |
-| `robots.txt`, `.nojekyll` | Search engine rules, and a marker that tells GitHub Pages to serve files as they are. |
-| `CNAME` | The custom domain for GitHub Pages: `www.loopy.school`. |
+| `assets/` | Fonts, images, logos and video. |
+| `robots.txt`, `.nojekyll` | Search engine rules and GitHub Pages static-file handling. |
+| `CNAME` | GitHub Pages custom domain: `www.loopy.school`. |
 
-## Preview on your computer
+## Local preview
 
-Scripts do not run when you open `index.html` by double-click in some browsers, so serve the folder instead. In PowerShell, from this folder:
+Serve the repository root over HTTP and open `http://localhost:8080`.
 
-```powershell
-py -m http.server 8080
+```sh
+python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
-
-## Design notes
-
-- **Brand:** pure black, white and acid lime (`#d9ff00`), with the "loopy." wordmark.
-- **Type:** Syne for headings, Hanken Grotesk for text, JetBrains Mono for code. All three load from Google Fonts.
-- **One liquid gradient:** the loop ribbon is the only place the violet, pink, orange and lime gradient appears.
-- **Motion:** one load sequence in the hero, and a token that travels the loop. Both are off when the visitor prefers reduced motion.
+Use a static server that supports HTTP byte ranges when reviewing video in Safari. The waitlist simulates signup on preview origins. The production site sends signup requests to Google Apps Script.
 
 ## Content rules
 
