@@ -13,6 +13,10 @@
   stylesheet.href = 'mobile.css';
   let handlers;
   let restoreProject;
+  const laptop = document.querySelector('#subjects .builder-stage');
+  const builderMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finale = laptop.querySelector('.builder-finale em');
+  const originalFinale = finale.textContent;
   let frame;
 
   function updateDensity() {
@@ -64,6 +68,15 @@
     };
   }
 
+  function syncLaptopMotionMode() {
+    // WebKit may keep the last composited timeline effects when the sticky
+    // layout is removed. Neutralize their paint without cancelling them so
+    // the timeline can resume when the cinematic layout returns.
+    laptop.toggleAttribute('data-touch-builder-static', getComputedStyle(laptop).position !== 'sticky');
+  }
+
+  const builderPause = new MutationObserver(syncLaptopMotionMode);
+
   function applyTouchLayout() {
     if (!touchViewport.matches) {
       if (!handlers) return;
@@ -74,7 +87,10 @@
       if (button.getAttribute('aria-expanded') === 'true') button.click();
       button.hidden = !phoneMenu.matches;
       restoreProject();
+      finale.textContent = originalFinale;
       root.removeAttribute('data-touch-opening');
+      builderPause.disconnect();
+      laptop.removeAttribute('data-touch-builder-static');
       root.style.removeProperty('--touch-orbit-magnification');
       window.dispatchEvent(new Event('resize'));
       return;
@@ -85,10 +101,14 @@
     const options = { signal: handlers.signal, passive: true };
     updateDensity();
     restoreProject = arrangeProjectWorkspace();
+    finale.textContent = 'thought was possible.';
     root.setAttribute('data-touch-opening', '');
     revealMenu();
     phoneMenu.addEventListener('change', revealMenu, options);
     window.addEventListener('resize', queueDensityUpdate, options);
+    window.addEventListener('resize', syncLaptopMotionMode, options);
+    builderMotion.addEventListener('change', syncLaptopMotionMode, options);
+    builderPause.observe(root, { attributes: true, attributeFilter: ['data-motion-paused'] });
     visualViewport?.addEventListener('resize', queueDensityUpdate, options);
     // Refresh the shared navbar's sample position after the CSS is applied.
     window.dispatchEvent(new Event('resize'));

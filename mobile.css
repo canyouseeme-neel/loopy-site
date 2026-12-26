@@ -390,3 +390,273 @@ html[data-touch-opening] #project .project-reflection summary {
   from { box-shadow: inset 3px 0 #a35e44; }
   to { box-shadow: inset 3px 0 #a35e4400; }
 }
+
+/* Original builder content inside a shared unbranded phone and tablet design. */
+html[data-touch-opening] #subjects .builder-device {
+  --builder-device-ratio: 5 / 9;
+  --builder-bezel: clamp(29px, 8.3vw, 37px);
+  --builder-side-bezel: 6px;
+  --builder-home: clamp(17px, 5.25vw, 22px);
+  --builder-camera-start: 1.15;
+  width: min(92%, 450px, calc((100svh - 116px) * 5 / 9));
+}
+html[data-touch-opening] #subjects .builder-lid {
+  position: relative;
+  padding: var(--builder-bezel) var(--builder-side-bezel);
+  border: 2px solid transparent;
+  border-radius: clamp(20px, 6.4vw, 30px);
+  background: linear-gradient(#080808, #080808) padding-box,
+    linear-gradient(147deg, #e2cba3, #8b7455 30%, #665746 60%, #c6ab83 93%) border-box;
+  box-shadow: inset 0 0 0 1px #ffffff12, 0 0 0 1px #151312, 0 8px 28px #0005;
+}
+html[data-touch-opening] #subjects .builder-lid::before,
+html[data-touch-opening] #subjects .builder-lid::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+html[data-touch-opening] #subjects .builder-lid::before {
+  top: calc(var(--builder-bezel) / 2);
+  width: clamp(19px, 6vw, 31px);
+  height: 3px;
+  border-radius: 5px;
+  background: #30302e;
+  box-shadow: inset 0 1px #191917, 0 1px #ffffff10;
+}
+html[data-touch-opening] #subjects .builder-lid::after {
+  top: calc(100% - var(--builder-bezel) / 2);
+  width: var(--builder-home);
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #131311, #070707) padding-box,
+    linear-gradient(152deg, #dec49a, #6f5c40 55%, #b99d75) border-box;
+  box-shadow: 0 1px 2px #000b, inset 0 1px #ffffff0a;
+}
+html[data-touch-opening] #subjects .builder-display { border-radius: 3px; }
+html[data-touch-opening] #subjects .builder-base { display: none; }
+
+html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] .builder-device { width: min(92%, 650px); }
+html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] .builder-lid {
+  padding: 0;
+  border: 1px solid #34312b;
+  border-radius: 14px;
+  background: #151514;
+  box-shadow: none;
+}
+html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] .builder-lid::before,
+html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] .builder-lid::after {
+  content: none;
+}
+
+@media (min-width: 690px) {
+  html[data-touch-opening] #subjects .builder-device {
+    --builder-device-ratio: 4 / 5;
+    --builder-bezel: 39px;
+    --builder-side-bezel: 12px;
+    --builder-home: 24px;
+    --builder-camera-start: 1.28;
+    width: min(88%, 650px, calc((100svh - 124px) * .8));
+  }
+  html[data-touch-opening] #subjects .builder-lid {
+    border-radius: 24px;
+  }
+}
+
+html[data-touch-opening] #subjects .builder-chrome {
+  padding-inline: clamp(10px, 4cqi, 32px);
+  padding-block: 6px;
+}
+html[data-touch-opening] #subjects .builder-scene {
+  padding-inline: clamp(11px, 4cqi, 35px);
+  gap: clamp(8px, 2.6cqi, 23px);
+  font-size: clamp(14px, 2.6cqi, 17px);
+}
+html[data-touch-opening] #subjects .builder-scene h3 { font-size: clamp(27px, 8.2cqi, 58px); }
+html[data-touch-opening] #subjects .builder-columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(7px, 2.4cqi, 20px);
+}
+html[data-touch-opening] #subjects .builder-code {
+  margin-block-start: 7px;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+html[data-touch-opening] #subjects :is(.builder-code, .builder-fix, .builder-applied) code {
+  font-size: clamp(11px, 3.15cqi, 15px);
+}
+html[data-touch-opening] #subjects .builder-prompt { padding: 7px 9px; }
+html[data-touch-opening] #subjects .builder-flow {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+html[data-touch-opening] #subjects .builder-flow li {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 7px;
+  align-items: baseline;
+  padding: 5px 8px;
+  font-size: clamp(12px, 3cqi, 15px);
+}
+html[data-touch-opening] #subjects .builder-flow li + li::before {
+  inset: -5px auto auto 13px;
+  width: 1px;
+  height: 5px;
+  transform-origin: top;
+}
+html[data-touch-opening] #subjects .builder-finale h3 {
+  max-inline-size: 15ch;
+  font-size: clamp(30px, 9cqi, 72px);
+}
+
+@container (max-width: 360px) {
+  html[data-touch-opening] #subjects .builder-prompt { padding-block: 5px; }
+  html[data-touch-opening] #subjects .builder-receipt { padding: 8px 10px; }
+  html[data-touch-opening] #subjects .builder-receipt h4 { margin-block-end: 4px; }
+  html[data-touch-opening] #subjects .builder-receipt li,
+  html[data-touch-opening] #subjects .builder-total { padding-block: 3px; }
+  html[data-touch-opening] #subjects .builder-flow li { padding-block: 3px; }
+}
+
+@container (min-width: 585px) {
+  html[data-touch-opening] #subjects .builder-columns {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  }
+  html[data-touch-opening] #subjects .builder-system-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) and (view-timeline-inset: 1px 0) {
+  html[data-touch-opening] #subjects .builder-device {
+    animation: touch-builder-camera auto ease-in-out both;
+    animation-timeline: --touch-builder;
+    animation-range: contain 0% contain 14%;
+  }
+
+  html[data-touch-opening] #subjects .builder-chrome {
+    animation: builder-chrome-away auto linear both;
+    animation-timeline: --touch-builder;
+    animation-range: contain 80% contain 87%;
+  }
+
+  html[data-touch-opening] #subjects .builder-track {
+    animation: builder-travel auto linear both;
+    animation-timeline: --touch-builder;
+    animation-range: contain 0% contain 100%;
+  }
+
+  html[data-touch-opening] #subjects {
+    view-timeline: --touch-builder block;
+    view-timeline-inset: 92px 0;
+  }
+
+  html[data-touch-opening] #subjects .builder-track :is(
+    .builder-code, .builder-first-receipt, .builder-duplicate, .builder-before, .builder-after,
+    .builder-fix, .builder-applied, .builder-tests li strong, .builder-engineer .builder-total strong,
+    .builder-finale h3
+  ),
+  html[data-touch-opening] #subjects .builder-flow li + li::before {
+    animation: var(--touch-builder-detail, builder-reveal) auto linear both;
+    animation-timeline: --touch-builder;
+    animation-range: contain var(--touch-builder-from) contain var(--touch-builder-to);
+  }
+
+  html[data-touch-opening] #subjects .builder-code { --touch-builder-from: 3%; --touch-builder-to: 8%; }
+  html[data-touch-opening] #subjects .builder-first-receipt { --touch-builder-from: 6%; --touch-builder-to: 11%; }
+  html[data-touch-opening] #subjects .builder-duplicate { --touch-builder-from: 24%; --touch-builder-to: 28%; }
+  html[data-touch-opening] #subjects .builder-before {
+    --touch-builder-detail: builder-chrome-away;
+    --touch-builder-from: 27%;
+    --touch-builder-to: 30%;
+  }
+  html[data-touch-opening] #subjects .builder-after { --touch-builder-from: 29%; --touch-builder-to: 32%; }
+
+  html[data-touch-opening] #subjects .builder-flow li + li::before {
+    --touch-builder-detail: touch-builder-connect;
+    --touch-builder-from: 43%;
+    --touch-builder-to: 48%;
+  }
+  html[data-touch-opening] #subjects .builder-flow li:nth-child(3)::before { --touch-builder-from: 45%; --touch-builder-to: 50%; }
+  html[data-touch-opening] #subjects .builder-flow li:nth-child(4)::before { --touch-builder-from: 47%; --touch-builder-to: 52%; }
+  html[data-touch-opening] #subjects .builder-flow li:nth-child(5)::before { --touch-builder-from: 49%; --touch-builder-to: 54%; }
+  html[data-touch-opening] #subjects .builder-fix { --touch-builder-from: 49%; --touch-builder-to: 54%; }
+  html[data-touch-opening] #subjects .builder-applied { --touch-builder-from: 64%; --touch-builder-to: 68%; }
+  html[data-touch-opening] #subjects .builder-tests li:nth-child(1) strong { --touch-builder-from: 66%; --touch-builder-to: 70%; }
+  html[data-touch-opening] #subjects .builder-tests li:nth-child(2) strong { --touch-builder-from: 68%; --touch-builder-to: 72%; }
+  html[data-touch-opening] #subjects .builder-tests li:nth-child(3) strong { --touch-builder-from: 70%; --touch-builder-to: 74%; }
+  html[data-touch-opening] #subjects .builder-engineer .builder-total strong { --touch-builder-from: 71%; --touch-builder-to: 75%; }
+  html[data-touch-opening] #subjects .builder-finale h3 { --touch-builder-from: 83%; --touch-builder-to: 90%; }
+
+  @media (orientation: portrait) and (min-height: 700px) and (min-width: 320px) and (prefers-reduced-motion: no-preference) {
+    html[data-touch-opening]:not([data-motion-paused]) #subjects {
+      --touch-laptop-top: 92px;
+      --touch-laptop-stage: calc(100svh - var(--touch-laptop-top));
+      min-block-size: calc(var(--touch-laptop-stage) + clamp(2000px, 292svh, 3250px));
+      padding-block: 0;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-stage {
+      display: grid;
+      place-items: center;
+      position: sticky;
+      inset-block-start: var(--touch-laptop-top);
+      block-size: var(--touch-laptop-stage);
+      overflow: clip;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-lid {
+      aspect-ratio: var(--builder-device-ratio);
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-display {
+      position: absolute;
+      inset: var(--builder-bezel) var(--builder-side-bezel);
+      overflow: clip;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-chrome {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      background: #181715;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-track {
+      display: flex;
+      flex-direction: column;
+      block-size: 100%;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-scene {
+      flex: 0 0 100%;
+      padding-block: 37px 9px;
+      border: 0;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-finale { padding-block: 20px; }
+    html[data-touch-opening]:not([data-motion-paused]) #subjects .builder-before { display: block; }
+
+  }
+}
+
+@keyframes touch-builder-camera {
+  from { scale: var(--builder-camera-start); translate: 0 20px; }
+  to { scale: 1; translate: none; }
+}
+@keyframes touch-builder-connect {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* Keep WebKit's retained timeline effects from obscuring the static fallback. */
+html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] :is(
+  .builder-device, .builder-track, .builder-chrome, .builder-code, .builder-first-receipt,
+  .builder-duplicate, .builder-after, .builder-fix, .builder-applied, .builder-tests li strong,
+  .builder-engineer .builder-total strong, .builder-finale h3
+),
+html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] .builder-flow li + li::before {
+  transform: none !important;
+  opacity: 1 !important;
+  scale: 1 !important;
+  translate: none !important;
+}
