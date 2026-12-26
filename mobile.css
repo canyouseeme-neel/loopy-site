@@ -265,3 +265,128 @@ html[data-touch-opening] #learn .product-invitation { max-inline-size: 620px; }
   58% { opacity: 1; }
   100% { transform: translateY(0); opacity: 1; }
 }
+
+/* The original challenge is one continuous task, cart, and evidence workspace. */
+html[data-touch-opening] #project .section-head {
+  max-inline-size: 680px;
+  margin-inline: auto;
+}
+html[data-touch-opening] #project .project-workbench {
+  display: block;
+  max-inline-size: 680px;
+  margin-inline: auto;
+  border-radius: 18px;
+  border-color: #484642;
+}
+html[data-touch-opening] #project .project-panel {
+  padding: clamp(12px, 4.1vw, 28px);
+}
+html[data-touch-opening] #project :is(.project-stage, .project-progress, .project-tools, #project-feedback, #project-verify) {
+  margin-inline: clamp(3px, 1.4vw, 10px);
+}
+html[data-touch-opening] #project .project-progress {
+  margin-bottom: 16px;
+  gap: clamp(5px, 1.7vw, 12px);
+}
+html[data-touch-opening] #project .project-stage h3,
+html[data-touch-opening] #project :is(#cart-items, #test-checkout, #project-explanation) {
+  scroll-margin-block-start: 12px;
+}
+html[data-touch-opening] #project .project-stage h3 + p { margin-block: 7px 11px; }
+html[data-touch-opening] #project .project-cart-link {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin-block: 0 4px;
+}
+html[data-touch-opening] #project .project-tools {
+  align-items: baseline;
+  margin-block-start: 12px;
+}
+html[data-touch-opening] #project .project-tools summary { padding-block: 9px; }
+html[data-touch-opening] #project .project-tools #project-hint[open] { flex-basis: 100%; }
+html[data-touch-opening] #project #cart-decisions {
+  display: grid;
+  gap: 5px;
+  margin-block: 8px 12px;
+}
+html[data-touch-opening] #project #cart-decisions label {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  gap: 9px;
+  min-block-size: 48px;
+  padding: 8px 10px;
+  border: 1px solid #57544e;
+  border-radius: 7px;
+}
+html[data-touch-opening] #project #cart-decisions label:has(:checked) {
+  border-color: var(--stone);
+  background: #2b2925;
+}
+html[data-touch-opening] #project #project-feedback:not(:empty) {
+  margin-block: 3px 12px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid currentColor;
+}
+html[data-touch-opening] #project .cart {
+  color-scheme: light;
+  --focus: #383531;
+  padding: clamp(12px, 3.6vw, 23px);
+  border: 1px solid #d1cabd;
+  border-radius: 13px;
+}
+html[data-touch-opening] #project .cart :is(.small-label, .sample-label) { color: var(--ink-muted); }
+html[data-touch-opening] #project .cart-head {
+  align-items: baseline;
+  margin-block-end: 12px;
+}
+html[data-touch-opening] #project .cart-items li {
+  min-block-size: 69px;
+  padding: 5px 3px;
+  gap: 6px;
+}
+html[data-touch-opening] #project .cart-item svg {
+  flex-basis: 30px;
+  inline-size: 30px;
+}
+html[data-touch-opening] #project .cart-item strong { overflow-wrap: anywhere; }
+html[data-touch-opening] #project .cart-qty {
+  grid-template-columns: 44px 22px 44px;
+  min-inline-size: 110px;
+}
+html[data-touch-opening] #project .cart-total { padding-block: 12px; }
+html[data-touch-opening] #project .cart-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+}
+html[data-touch-opening] #project #checkout-result {
+  position: static;
+  min-block-size: 2lh;
+  margin: 0;
+  max-inline-size: none;
+}
+html[data-touch-opening] #project #project-verify { padding-block-start: 17px; }
+html[data-touch-opening] #project .stock-controls { margin-block-end: 13px; }
+html[data-touch-opening] #project .stock-controls button { min-block-size: 48px; }
+html[data-touch-opening] #project .project-reflection summary {
+  min-block-size: 44px;
+  padding-block: 8px;
+}
+
+@media (min-width: 690px) {
+  html[data-touch-opening] #project .stock-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-touch-opening] #project .cart-bottom { grid-template-columns: max-content minmax(0, 1fr); gap: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-touch-opening]:not([data-motion-paused]) #project .cart-items [data-unavailable] {
+    animation: touch-cart-availability 390ms ease-out both;
+  }
+}
+@keyframes touch-cart-availability {
+  from { box-shadow: inset 3px 0 #a35e44; }
+  to { box-shadow: inset 3px 0 #a35e4400; }
+}

@@ -12,6 +12,7 @@
   stylesheet.rel = 'stylesheet';
   stylesheet.href = 'mobile.css';
   let handlers;
+  let restoreProject;
   let frame;
 
   function updateDensity() {
@@ -31,6 +32,38 @@
     button.hidden = false;
   }
 
+  function arrangeProjectWorkspace() {
+    const workbench = document.querySelector('#project .project-workbench');
+    const cart = workbench.querySelector('.cart');
+    const panel = workbench.querySelector('.project-panel');
+    const verify = panel.querySelector('#project-verify');
+    const prove = verify.querySelector('#project-prove');
+    const share = verify.querySelector('#project-share');
+    const stock = verify.querySelector('.stock-controls');
+    const tools = panel.querySelector('.project-tools');
+    const feedback = panel.querySelector('#project-feedback');
+    const fallback = panel.querySelector('noscript');
+    const cartLink = panel.querySelector('.project-cart-link[href="#cart-demo"]');
+
+    // Move the original nodes once. The existing challenge still owns every
+    // stage, handler, calculation and accessible announcement.
+    panel.insertBefore(prove, verify);
+    panel.insertBefore(feedback, verify);
+    panel.insertBefore(tools, verify);
+    panel.insertBefore(cart, verify);
+    verify.insertBefore(stock, share);
+    cartLink.setAttribute('href', '#cart-items');
+
+    return () => {
+      workbench.insertBefore(cart, panel);
+      verify.insertBefore(prove, share);
+      verify.append(stock);
+      panel.insertBefore(feedback, fallback);
+      panel.insertBefore(tools, fallback);
+      cartLink.setAttribute('href', '#cart-demo');
+    };
+  }
+
   function applyTouchLayout() {
     if (!touchViewport.matches) {
       if (!handlers) return;
@@ -40,6 +73,7 @@
       frame = undefined;
       if (button.getAttribute('aria-expanded') === 'true') button.click();
       button.hidden = !phoneMenu.matches;
+      restoreProject();
       root.removeAttribute('data-touch-opening');
       root.style.removeProperty('--touch-orbit-magnification');
       window.dispatchEvent(new Event('resize'));
@@ -50,6 +84,7 @@
     handlers = new AbortController();
     const options = { signal: handlers.signal, passive: true };
     updateDensity();
+    restoreProject = arrangeProjectWorkspace();
     root.setAttribute('data-touch-opening', '');
     revealMenu();
     phoneMenu.addEventListener('change', revealMenu, options);
