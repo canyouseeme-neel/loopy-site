@@ -14,6 +14,7 @@
   let handlers;
   let restoreProject;
   let restoreBook;
+  let stopClosing;
   const laptop = document.querySelector('#subjects .builder-stage');
   const builderMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finale = laptop.querySelector('.builder-finale em');
@@ -78,6 +79,86 @@
     return () => tabs.after(project);
   }
 
+  function setupTouchClosing(options) {
+    const signup = document.querySelector('.closing .early-access');
+    const stage = signup.parentElement;
+    const email = signup.querySelector('#early-access-email');
+    const nav = document.querySelector('.nav-surface');
+    const media = document.querySelector('.closing-media');
+    const video = media.querySelector('video');
+    const tallScreen = matchMedia('(min-height: 560px)');
+    let keyboard = false;
+    let unobstructedHeight = visualViewport?.height ?? window.innerHeight;
+    let frame;
+    let visible = false;
+
+    function updateKeyboardLayout() {
+      frame = undefined;
+      const height = visualViewport?.height ?? window.innerHeight;
+      const focused = document.activeElement === email;
+      if (!focused && !keyboard) unobstructedHeight = height;
+      keyboard = (focused || keyboard) && unobstructedHeight - height > 110;
+      signup.toggleAttribute('data-touch-keyboard', keyboard);
+      if (!keyboard) {
+        signup.style.removeProperty('--touch-signup-top');
+        signup.style.removeProperty('--touch-signup-height');
+        return;
+      }
+
+      const offset = visualViewport?.offsetTop ?? 0;
+      const stageTop = stage.getBoundingClientRect().top;
+      const top = Math.max(offset, stageTop, nav.getBoundingClientRect().bottom) + 8;
+      signup.style.setProperty('--touch-signup-top', Math.round(top - stageTop) + 'px');
+      signup.style.setProperty('--touch-signup-height', Math.max(0, Math.round(offset + height - top - 8)) + 'px');
+    }
+
+    function queueKeyboardLayout() {
+      if (frame === undefined) frame = requestAnimationFrame(updateKeyboardLayout);
+    }
+
+    function syncClosingViewport() {
+      const sticky = 'IntersectionObserver' in window && tallScreen.matches &&
+        !builderMotion.matches && !root.hasAttribute('data-motion-paused');
+      if (stage.parentElement.hasAttribute('data-closing-sticky') !== sticky) {
+        // Some WebKit viewport changes arrive without a window resize.
+        window.dispatchEvent(new Event('resize'));
+      }
+    }
+
+    // A direct signup link can enter the media layer before WebKit has a
+    // playable source. Retry when metadata is ready, without changing src.
+    function retryInlinePlayback() {
+      if (!visible || document.hidden || !video.paused || video.readyState < 1 ||
+          builderMotion.matches || root.hasAttribute('data-motion-paused') || navigator.connection?.saveData) return;
+      video.play().catch(() => {});
+    }
+
+    const visibility = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      retryInlinePlayback();
+    }) : null;
+    visibility?.observe(media);
+    video.addEventListener('loadedmetadata', retryInlinePlayback, options);
+    signup.addEventListener('focusin', event => {
+      if (event.target === email && !keyboard) unobstructedHeight = visualViewport?.height ?? window.innerHeight;
+      queueKeyboardLayout();
+    }, options);
+    signup.addEventListener('focusout', queueKeyboardLayout, options);
+    tallScreen.addEventListener('change', syncClosingViewport, options);
+    visualViewport?.addEventListener('resize', syncClosingViewport, options);
+    visualViewport?.addEventListener('resize', queueKeyboardLayout, options);
+    visualViewport?.addEventListener('scroll', queueKeyboardLayout, options);
+    window.addEventListener('resize', queueKeyboardLayout, options);
+
+    return () => {
+      visibility?.disconnect();
+      cancelAnimationFrame(frame);
+      signup.removeAttribute('data-touch-keyboard');
+      signup.style.removeProperty('--touch-signup-top');
+      signup.style.removeProperty('--touch-signup-height');
+    };
+  }
+
   function syncLaptopMotionMode() {
     // WebKit may keep the last composited timeline effects when the sticky
     // layout is removed. Neutralize their paint without cancelling them so
@@ -98,6 +179,7 @@
       button.hidden = !phoneMenu.matches;
       restoreProject();
       restoreBook();
+      stopClosing();
       finale.textContent = originalFinale;
       root.removeAttribute('data-touch-opening');
       builderPause.disconnect();
@@ -113,6 +195,7 @@
     updateDensity();
     restoreProject = arrangeProjectWorkspace();
     restoreBook = arrangeBlackBook();
+    stopClosing = setupTouchClosing(options);
     finale.textContent = 'thought was possible.';
     root.setAttribute('data-touch-opening', '');
     revealMenu();

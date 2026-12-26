@@ -929,3 +929,97 @@ html[data-touch-opening] #pilot .assessment-note summary { min-block-size: 44px;
   from { opacity: .68; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
+
+/* One original film carries the vision, signup and wordmark on touch. */
+html[data-touch-opening] .closing-film,
+html[data-touch-opening] .closing-stage::after {
+  filter: blur(calc(var(--closing-blur, 18px) * .7));
+}
+html[data-touch-opening] .closing-video { object-position: center; }
+
+html[data-touch-opening] .closing .vision h2 {
+  font-size: clamp(38px, 10.8vw, 92px);
+  line-height: 1.02;
+}
+html[data-touch-opening] .closing .vision .center { max-inline-size: 760px; }
+html[data-touch-opening] .closing .vision .lead {
+  max-inline-size: 34ch;
+  margin-block-start: clamp(18px, 4svh, 32px);
+}
+html[data-touch-opening] .early-access .center-copy { max-inline-size: 535px; }
+html[data-touch-opening] .early-access h2 {
+  font-size: clamp(38px, 10vw, 74px);
+  line-height: 1.04;
+}
+html[data-touch-opening] #early-access-form {
+  margin-block-start: clamp(18px, 3.4svh, 30px);
+  padding: clamp(12px, 3.5vw, 22px);
+  border: 1px solid #ffffff28;
+  border-radius: 16px;
+  background: rgb(13 13 15 / .48);
+  box-shadow: inset 0 1px #ffffff16;
+}
+html[data-touch-opening] .early-access-controls {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+html[data-touch-opening] .early-access-controls .btn { min-block-size: 49px; }
+html[data-touch-opening] #early-access-status {
+  overflow-wrap: anywhere;
+  scroll-margin-block: 16px;
+}
+html[data-touch-opening] .closing[data-closing-sticky] .early-access[data-touch-keyboard] {
+  inset-block-start: var(--touch-signup-top);
+  inset-block-end: auto;
+  min-block-size: 0;
+  block-size: var(--touch-signup-height);
+  padding-block: 2px;
+  align-items: start;
+}
+html[data-touch-opening] .early-access[data-touch-keyboard] h2 {
+  font-size: clamp(22px, 6vw, 37px);
+}
+html[data-touch-opening] .early-access[data-touch-keyboard] #early-access-form {
+  margin-block-start: 9px;
+  padding: 9px;
+}
+html[data-touch-opening] .early-access[data-touch-keyboard] .early-access-controls {
+  gap: 5px;
+}
+html[data-touch-opening] .early-access[data-touch-keyboard] :is(.note, .preview-note) {
+  margin-block-start: 5px;
+  font-size: 12px;
+}
+
+html[data-touch-opening] .footer-inner {
+  max-inline-size: 740px;
+  gap: 22px 34px;
+}
+html[data-touch-opening] .footer-inner nav { justify-items: stretch; }
+html[data-touch-opening] .footer-inner nav a {
+  min-block-size: 48px;
+  padding-block: 4px;
+}
+html[data-touch-opening] .footer-wordmark {
+  grid-template-columns: 1fr minmax(0, 94%) 1fr;
+}
+html[data-touch-opening] .footer-meta {
+  padding-block-end: max(16px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 520px) {
+  html[data-touch-opening] .footer-inner { grid-template-columns: minmax(0, 1fr); }
+  html[data-touch-opening] .footer-inner nav + nav {
+    padding-block-start: 18px;
+    border-block-start: 1px solid var(--dark-line);
+  }
+}
+@media (min-width: 355px) {
+  html[data-touch-opening] .early-access[data-touch-keyboard] .early-access-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html[data-touch-opening] .early-access[data-touch-keyboard] .early-access-controls .btn {
+    padding-inline: 11px;
+    white-space: nowrap;
+  }
+}
