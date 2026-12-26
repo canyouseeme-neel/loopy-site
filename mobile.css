@@ -660,3 +660,79 @@ html[data-touch-opening] #subjects .builder-stage[data-touch-builder-static] .bu
   scale: 1 !important;
   translate: none !important;
 }
+
+/* Preserve the SVG viewBox and its shared dot/lens clock. The frame extends
+   past the copy gutters so the drawn path (not its SVG padding) fills the row. */
+html[data-touch-opening] #loop .ribbon-frame {
+  width: min(110%, calc(100vw - 8px));
+  max-width: none;
+  inset-inline-start: 50%;
+  margin: clamp(25px, 5vw, 42px) 0 18px;
+  transform: translateX(-50%);
+}
+html[data-touch-opening] #loop #stations text {
+  --touch-station-size: 32px;
+  font-size: var(--touch-station-size);
+}
+html[data-touch-opening] #loop #stations [data-active] text {
+  /* Font sizing preserves the SVG text anchor in WebKit. Individual scale
+     can shift the label away from the lens on that engine. */
+  scale: none;
+  font-size: calc(var(--touch-station-size) * 1.1);
+}
+html[data-touch-opening] #loop .track-highlight { stroke-width: 1.65; }
+html[data-touch-opening] #loop #method-signal {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+}
+
+html[data-touch-opening] #loop .loop-stages {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  max-inline-size: 660px;
+  margin-inline: auto;
+  border: 0;
+}
+html[data-touch-opening] #loop .loop-stages li {
+  display: grid;
+  grid-template-columns: 4.1rem minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  min-block-size: 48px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-block-start-color: #ffffff15;
+  border-radius: 9px;
+}
+html[data-touch-opening] #loop .loop-stages strong { margin: 0; }
+html[data-touch-opening] #loop .loop-stages span { font-size: clamp(14px, 3.7vw, 16px); line-height: 1.45; }
+html[data-touch-opening] #loop .loop-stages [data-active] {
+  border-color: #c6b79d66;
+  background: #c6b79d12;
+}
+html[data-touch-opening] #loop .loop-stages [data-active] strong { color: var(--lime); }
+
+@media (max-width: 350px) {
+  html[data-touch-opening] #loop #stations text { --touch-station-size: 36px; }
+}
+@media (min-width: 690px) {
+  html[data-touch-opening] #loop #stations text { --touch-station-size: 21px; }
+  html[data-touch-opening] #loop .loop-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+  }
+  html[data-touch-opening] #loop .loop-stages li:last-child { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-touch-opening]:not([data-motion-paused]) #loop .loop-stages li {
+    transition: background-color 180ms ease-out, border-color 180ms ease-out;
+  }
+  html[data-touch-opening]:not([data-motion-paused]) #loop #method-lens {
+    transition: opacity 140ms ease-out;
+  }
+  html[data-touch-opening]:not([data-motion-paused]) #loop .ribbon-frame:not(:has(#stations [data-active])) #method-lens {
+    opacity: .32;
+  }
+}
