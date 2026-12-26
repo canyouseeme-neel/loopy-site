@@ -736,3 +736,109 @@ html[data-touch-opening] #loop .loop-stages [data-active] strong { color: var(--
     opacity: .32;
   }
 }
+
+/* BlackBook reads as one portfolio from learner identity through evidence. */
+html[data-touch-opening] #blackbook .book-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 760px;
+  gap: clamp(25px, 5vw, 49px);
+}
+html[data-touch-opening] #blackbook .book-intro { max-inline-size: 640px; }
+html[data-touch-opening] #blackbook .book-portfolio { padding: clamp(13px, 4vw, 33px); }
+html[data-touch-opening] #blackbook .book-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 11px;
+}
+html[data-touch-opening] #blackbook .book-profile .book-preview {
+  grid-column: 2;
+  margin: 1px 0 0;
+  text-align: start;
+}
+html[data-touch-opening] #blackbook .book-evidence { margin-block: 16px; }
+html[data-touch-opening] #blackbook .book-project {
+  margin-block: 0 17px;
+  padding-block-start: 13px;
+}
+html[data-touch-opening] #blackbook .book-orders {
+  max-inline-size: 470px;
+  padding: 9px 11px;
+}
+html[data-touch-opening] #blackbook .book-orders > div {
+  display: grid;
+  justify-content: start;
+  gap: 3px;
+}
+html[data-touch-opening] #blackbook .book-orders > div:last-child {
+  justify-content: end;
+  text-align: end;
+}
+html[data-touch-opening] #blackbook .book-orders strong { font-size: clamp(20px, 4.9vw, 29px); }
+html[data-touch-opening] #blackbook .book-change { margin-block-start: 9px; font-size: 13px; }
+html[data-touch-opening] #blackbook .book-tabs button {
+  min-block-size: 68px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+html[data-touch-opening] #blackbook .book-tabs svg { flex-basis: 17px; }
+
+html[data-touch-opening] #blackbook .book-viewer {
+  padding: 14px;
+  background: radial-gradient(ellipse at 20% 0%, #faf0dc16, transparent 78%), #ffffff08;
+  box-shadow: inset 0 1px #fff4db18;
+}
+html[data-touch-opening] #blackbook .book-detail p { font-size: 14px; line-height: 1.46; }
+html[data-touch-opening] #blackbook .book-tabs:not([hidden]) ~ .book-viewer { display: grid; }
+html[data-touch-opening] #blackbook .book-tabs:not([hidden]) ~ .book-viewer > .book-detail {
+  grid-area: 1 / 1;
+  margin-block-start: 0;
+}
+/* Size to the largest evidence panel. Hidden panels remain out of focus,
+   hit testing and the accessibility tree, including in the grid. */
+html[data-touch-opening] #blackbook .book-tabs:not([hidden]) ~ .book-viewer > .book-detail[hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+
+@media (min-width: 660px) {
+  html[data-touch-opening] #blackbook .book-profile { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html[data-touch-opening] #blackbook .book-profile .book-preview {
+    grid-column: 3;
+    text-align: end;
+  }
+  html[data-touch-opening] #blackbook :is(.book-evidence, .book-records) { max-inline-size: 640px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-tabs:not([hidden]) ~ .book-viewer .book-detail:not([hidden]) {
+    animation: touch-book-evidence-open 210ms ease-out both;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 75%) {
+    html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-portfolio {
+      animation: book-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+    html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-portfolio :is(.book-profile, .book-project, .book-tabs, .book-viewer) {
+      animation: book-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 67%;
+    }
+    html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-orders > div {
+      animation: book-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 12% entry 68%;
+    }
+    html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-orders > div:last-child { animation-range: entry 24% entry 85%; }
+    html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-portfolio:focus-within,
+    html[data-touch-opening]:not([data-motion-paused]) #blackbook .book-portfolio:focus-within :is(.book-profile, .book-project, .book-tabs, .book-viewer, .book-orders > div) {
+      animation-name: none;
+    }
+  }
+}
+
+@keyframes touch-book-evidence-open {
+  from { opacity: .66; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}

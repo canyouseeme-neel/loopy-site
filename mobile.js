@@ -13,6 +13,7 @@
   stylesheet.href = 'mobile.css';
   let handlers;
   let restoreProject;
+  let restoreBook;
   const laptop = document.querySelector('#subjects .builder-stage');
   const builderMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finale = laptop.querySelector('.builder-finale em');
@@ -68,6 +69,15 @@
     };
   }
 
+  function arrangeBlackBook() {
+    const evidence = document.querySelector('#blackbook .book-evidence');
+    const tabs = evidence.querySelector('.book-tabs');
+    const project = evidence.querySelector('.book-project');
+
+    evidence.insertBefore(project, tabs);
+    return () => tabs.after(project);
+  }
+
   function syncLaptopMotionMode() {
     // WebKit may keep the last composited timeline effects when the sticky
     // layout is removed. Neutralize their paint without cancelling them so
@@ -87,6 +97,7 @@
       if (button.getAttribute('aria-expanded') === 'true') button.click();
       button.hidden = !phoneMenu.matches;
       restoreProject();
+      restoreBook();
       finale.textContent = originalFinale;
       root.removeAttribute('data-touch-opening');
       builderPause.disconnect();
@@ -101,6 +112,7 @@
     const options = { signal: handlers.signal, passive: true };
     updateDensity();
     restoreProject = arrangeProjectWorkspace();
+    restoreBook = arrangeBlackBook();
     finale.textContent = 'thought was possible.';
     root.setAttribute('data-touch-opening', '');
     revealMenu();
