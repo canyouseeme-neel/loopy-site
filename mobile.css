@@ -1,0 +1,80 @@
+/* The touch opening is opt-in. Shared layout and animation rules remain intact. */
+html[data-touch-opening] .site-header {
+  --nav-rise: 12px;
+  --nav-float-height: 66px;
+  --nav-float-width: 94%;
+  --nav-padding: max(
+    calc(var(--gutter) * (1 - var(--nav-progress)) + 13px * var(--nav-progress)),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  --nav-radius: calc(40px * var(--nav-progress));
+  --nav-rim: .11;
+}
+
+html[data-touch-opening] .site-header[data-nav-light] { --nav-rim: .17; }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-touch-opening] .nav-surface::after {
+    -webkit-backdrop-filter: blur(calc(22px * var(--nav-progress))) saturate(calc(1 + var(--nav-saturation) * var(--nav-progress)));
+    backdrop-filter: blur(calc(22px * var(--nav-progress))) saturate(calc(1 + var(--nav-saturation) * var(--nav-progress)));
+  }
+}
+
+html[data-touch-opening] .nav-inner { gap: clamp(8px, 2vw, 18px); }
+html[data-touch-opening] .nav-inner > .nav { display: none; }
+html[data-touch-opening] .site-header .nav-cta {
+  margin-inline-start: auto;
+  padding-inline: clamp(10px, 2.8vw, 16px);
+}
+html[data-touch-opening] .menu-toggle {
+  border-color: transparent;
+  border-radius: 50%;
+}
+html[data-touch-opening] .menu-toggle svg { inline-size: 20px; block-size: 20px; }
+html[data-touch-opening] .mobile-nav {
+  inset-inline-start: auto;
+  inline-size: min(100%, 250px);
+  padding: 8px;
+  border-radius: 19px;
+}
+html[data-touch-opening] .mobile-nav a { display: flex; align-items: center; }
+
+html[data-touch-opening] .hero {
+  --hero-bleed: clamp(64px, 10svh, 104px);
+  min-block-size: calc(100svh - var(--header) + var(--hero-bleed));
+  padding-block-start: clamp(33px, 7.8svh, 105px);
+}
+html[data-touch-opening] .hero h1 {
+  font-size: clamp(36px, 11vw, 81px);
+  line-height: 1.02;
+}
+html[data-touch-opening] .hero .lead {
+  max-inline-size: 35ch;
+  margin-block: clamp(17px, 2.9svh, 27px);
+}
+html[data-touch-opening] .orbital {
+  --orbit-scale: 1.56;
+  --orbit-anchor: 53%;
+  --orbit-fade: 95%;
+  inline-size: min(100%, 625px);
+  min-block-size: clamp(232px, 42svh, 440px);
+  margin-block: 10px 0;
+}
+
+html[data-touch-opening] .orbit-field {
+  inset: calc(50% - 62.5% / var(--touch-orbit-magnification, 1));
+  transform: scale(var(--touch-orbit-magnification, 1));
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  html[data-touch-opening] .hero { padding-block-start: clamp(25px, 7svh, 42px); }
+  html[data-touch-opening] .hero h1 { font-size: clamp(34px, 11svh, 62px); }
+  html[data-touch-opening] .hero .lead { margin-block: 12px; }
+  html[data-touch-opening] .orbital {
+    --orbit-scale: 1.22;
+    --orbit-anchor: 49%;
+    inline-size: min(65%, 450px);
+    min-block-size: 138px;
+  }
+}
