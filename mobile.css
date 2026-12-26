@@ -78,3 +78,76 @@ html[data-touch-opening] .orbit-field {
     min-block-size: 138px;
   }
 }
+
+/* Touch storytelling keeps the approved keyframes and original artwork. */
+html[data-touch-opening] #why .why-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 650px;
+  gap: clamp(12px, 2.4svh, 28px);
+}
+html[data-touch-opening] #why h2 span { display: block; }
+html[data-touch-opening] #why .network-art {
+  width: min(100%, 550px);
+  margin-inline: auto;
+  transform: none;
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) and (view-timeline-inset: 1px 0) {
+  @media (orientation: portrait) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    html[data-touch-opening]:not([data-motion-paused]) .shift {
+      --touch-shift-travel: clamp(900px, 181svh, 1800px);
+      min-block-size: calc(100svh + var(--touch-shift-travel));
+      view-timeline: --touch-shift block;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) .shift-stage {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100svh;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) .shift-scene {
+      position: absolute;
+      inset: 0;
+      min-block-size: 0;
+      padding-block: calc(var(--header) + 28px) 28px;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) .shift :is(.shift-copy, .shift-summary, .shift-intelligence, .shift-capability) {
+      animation: var(--touch-shift-animation) linear both;
+      animation-timeline: --touch-shift;
+      animation-range: contain 0% contain 100%;
+    }
+
+    html[data-touch-opening] .shift-information .shift-copy { --touch-shift-animation: shift-info-type; }
+    html[data-touch-opening] .shift-intelligence { --touch-shift-animation: shift-ivory-rise; }
+    html[data-touch-opening] .shift-intelligence .shift-copy { --touch-shift-animation: shift-intelligence-type; }
+    html[data-touch-opening] .shift-capability { --touch-shift-animation: shift-graphite-rise; }
+    html[data-touch-opening] .shift-capability .shift-copy { --touch-shift-animation: shift-capability-type; }
+    html[data-touch-opening] .shift-summary { --touch-shift-animation: shift-capability-note; }
+  }
+
+  @media (orientation: portrait) and (min-width: 355px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+    html[data-touch-opening][data-network-motion]:not([data-motion-paused]) #why {
+      --touch-why-stage: calc(100svh - var(--header));
+      min-block-size: calc(var(--touch-why-stage) + clamp(520px, 82svh, 960px));
+      padding-block: 0;
+      view-timeline-inset: var(--header) 0;
+    }
+
+    html[data-touch-opening][data-network-motion]:not([data-motion-paused]) #why .why-grid {
+      position: sticky;
+      inset-block-start: var(--header);
+      min-block-size: var(--touch-why-stage);
+      padding-block: max(26px, env(safe-area-inset-bottom));
+      align-content: center;
+    }
+
+    html[data-touch-opening][data-network-motion]:not([data-motion-paused]) #why :is(h2 span, .lead, .origin-note) {
+      animation-name: why-copy;
+      animation-range: contain var(--reveal-start) contain var(--reveal-end);
+    }
+  }
+}
