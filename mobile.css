@@ -151,3 +151,117 @@ html[data-touch-opening] #why .network-art {
     }
   }
 }
+
+/* Learn, Build, Adapt uses the original cards in both touch layouts. */
+html[data-touch-opening] #learn .product-cards {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 620px;
+}
+html[data-touch-opening] #learn .product-invitation { max-inline-size: 620px; }
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) and (view-timeline-inset: 1px 0) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-gate::before {
+      animation: product-connection linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 85%;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-total strong,
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-stock {
+      animation: product-detail linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 85%;
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 350px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-runway {
+      --touch-product-top: 92px;
+      --touch-product-stage: calc(100svh - var(--touch-product-top));
+      --touch-product-step: 76px;
+      min-block-size: calc(var(--touch-product-stage) + clamp(1180px, 168svh, 1880px));
+      view-timeline: --touch-product block;
+      view-timeline-inset: var(--touch-product-top) 0;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-stage {
+      position: sticky;
+      inset-block-start: var(--touch-product-top);
+      min-block-size: var(--touch-product-stage);
+      display: grid;
+      align-content: center;
+      overflow: clip;
+      padding-block: 12px max(18px, env(safe-area-inset-bottom));
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-cards {
+      isolation: isolate;
+      align-items: start;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-card {
+      grid-area: 1 / 1;
+      margin-block-start: calc(var(--touch-product-index) * var(--touch-product-step));
+      animation: touch-product-rise linear both;
+      animation-timeline: --touch-product;
+      animation-range: contain var(--touch-product-start) contain var(--touch-product-end);
+    }
+
+    html[data-touch-opening] #learn .product-learn {
+      --touch-product-index: 0;
+      --touch-product-start: 0%;
+      --touch-product-end: 13%;
+    }
+
+    html[data-touch-opening] #learn .product-build {
+      --touch-product-index: 1;
+      --touch-product-start: 29%;
+      --touch-product-end: 44%;
+    }
+
+    html[data-touch-opening] #learn .product-adapt {
+      --touch-product-index: 2;
+      --touch-product-start: 58%;
+      --touch-product-end: 75%;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-gate::before {
+      animation-timeline: --touch-product;
+      animation-range: contain 9% contain 17%;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-total strong {
+      animation-timeline: --touch-product;
+      animation-range: contain 39% contain 47%;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-stock {
+      animation-timeline: --touch-product;
+      animation-range: contain 68% contain 77%;
+    }
+
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-invitation {
+      animation: product-invite linear both;
+      animation-timeline: --touch-product;
+      animation-range: contain 85% contain 95%;
+    }
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-invitation:focus-within { animation: none; }
+  }
+
+  @media (orientation: portrait) and (min-width: 680px) and (min-height: 900px) and (prefers-reduced-motion: no-preference) {
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-runway {
+      --touch-product-step: 88px;
+    }
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-cards,
+    html[data-touch-opening]:not([data-motion-paused]) #learn .product-invitation {
+      max-inline-size: 650px;
+    }
+  }
+}
+
+@keyframes touch-product-rise {
+  0% { transform: translateY(35svh); opacity: 0; animation-timing-function: cubic-bezier(.25, .64, .36, 1); }
+  58% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
